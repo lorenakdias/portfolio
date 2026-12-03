@@ -131,6 +131,19 @@ h1{font-family:var(--display);font-size:clamp(34px,6vw,58px);line-height:1.02;le
   .doc{padding:18px}
 }
 @media (prefers-reduced-motion:reduce){.anim *{transition:none!important}}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;background-image:none;font-size:12.5px}
+  .page{max-width:none;padding:0;gap:12px}
+  .totals{position:static;box-shadow:none}
+  .tools,.lang{display:none}
+  .row{break-inside:auto;padding:12px;gap:12px;grid-template-columns:minmax(0,.8fr) minmax(0,2.2fr) 100px}
+  .claim,.msg,.ev img,.cards div,.tl li,.var,.obs,.close{break-inside:avoid}
+  .ev img{max-height:105mm;width:auto;max-width:100%}
+  .msg{padding:8px 10px}
+  .close{background:#12343B!important;color:#F4F7F6!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
