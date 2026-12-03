@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lorena Kapitzky · IA aplicada a negócios</title>
+<meta name="description" content="IA aplicada a negócios: finanças, dados e agentes de IA. Painel integrado ao ERP, time de 5 agentes de IA, automação de auditoria com Python e Power BI.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lorena Kapitzky · IA aplicada a negócios">
+<meta property="og:description" content="IA aplicada a negócios: finanças, dados e agentes de IA. Painel integrado ao ERP, time de 5 agentes de IA, automação de auditoria com Python e Power BI.">
+<meta property="og:url" content="https://lorenakdias.github.io/portfolio/pt/">
+<meta property="og:image" content="https://lorenakdias.github.io/portfolio/assets/og-image-pt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: feed de terminal centralizado, barra de comando fixa embaixo, mascote Registro à direita (desktop) */
+:root{
+  --bg:#0B1A1D; --panel:#102429; --line:#1F3B42; --ink:#DCE8E6; --muted:#8FA9AC;
+  --teal:#4FBCC2; --teal-dark:#2A7F86; --amber:#E3A33B; --green:#5CC48D; --paper:#F2F5F4;
+  --visor:#BFEFF1; --ink-dark:#0B1A1D;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace; --display:'Space Grotesk',Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font-family:var(--mono);font-size:15px;line-height:1.6;margin:0;
+  background-image:radial-gradient(circle at 1px 1px, rgba(79,188,194,.07) 1px, transparent 0);background-size:22px 22px}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left));background:rgba(11,26,29,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none}
+.avatar{image-rendering:pixelated;border-radius:6px;width:28px;height:28px;border:1px solid var(--line)}
+.avatar.big{width:72px;height:72px;border-radius:14px;border:2px solid var(--teal-dark);animation:bob 2.4s ease-in-out infinite}
+.quip{display:flex;gap:10px;align-items:center;margin-top:12px;color:var(--muted);font-style:italic;font-size:13px}
+.quip img{width:28px;height:28px;image-rendering:pixelated;border-radius:6px;flex:none}
+.brand b{color:var(--amber);font-weight:700}
+.top nav{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font:inherit;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;text-decoration:none}
+.pill:hover{border-color:var(--teal)}
+.wrap{max-width:860px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right)) 170px max(16px,env(safe-area-inset-left))}
+.card-hello{border:1px solid var(--amber);border-radius:12px;padding:14px 18px;max-width:440px;display:flex;gap:12px}
+.card-hello .ast{color:var(--amber);font-size:20px;line-height:1.2}
+.card-hello b{display:block}
+.card-hello span{color:var(--muted);font-size:13px}
+.msg{margin:22px 0 0}
+.who{color:var(--amber);font-size:13px}
+.who em{color:var(--muted);font-style:normal}
+.user{color:var(--ink)}
+.user::before{content:"> ";color:var(--amber)}
+.agent{color:var(--ink)}
+.agent .dot{color:var(--teal)}
+.check{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.check .ok{color:var(--green)}
+.check .tag{color:var(--muted);font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 6px}
+.hero-name{font-family:var(--display);font-weight:700;font-size:clamp(52px,12vw,112px);line-height:.95;letter-spacing:-2px;margin:26px 0 10px;
+  color:transparent;-webkit-text-stroke:2px var(--amber);text-shadow:6px 6px 0 rgba(42,127,134,.55);word-break:break-word}
+.hero-role{font-family:var(--display);font-size:clamp(22px,3.4vw,30px);font-weight:700;margin:0;color:var(--amber)}
+.hero-tag{font-size:16px;max-width:62ch;margin:8px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 0}
+.tags li{font-size:12px;color:var(--teal);border:1px solid var(--teal-dark);border-radius:6px;padding:3px 10px}
+.block{border-left:2px solid var(--teal-dark);padding:4px 0 4px 16px;margin-top:10px}
+.kicker{color:var(--teal);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.block h2{font-family:var(--display);font-size:clamp(22px,3.2vw,30px);line-height:1.15;margin:4px 0 8px;text-wrap:balance}
+.block p{margin:0 0 8px;max-width:68ch}
+.block ul{margin:0;padding-left:18px}
+.block li{margin:4px 0}
+.block li::marker{content:"✓  ";color:var(--green)}
+.block img{display:block;max-width:100%;height:auto;margin-top:14px;border:1px solid var(--line);border-radius:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px}
+.cards div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.cards h3{font-family:var(--display);font-size:16px;margin:0 0 4px;color:var(--amber)}
+.cards p{margin:0;color:var(--muted);font-size:13px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.links a{color:var(--bg);background:var(--amber);border-radius:6px;padding:7px 14px;text-decoration:none;font-weight:700;font-size:13px}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 16px;margin-top:6px}
+.help button{all:unset;cursor:pointer;color:var(--teal)}
+.help button:hover{text-decoration:underline}
+.help span{color:var(--muted)}
+.err{color:#E58A7F}
+.caret{display:inline-block;width:8px;height:1.05em;background:var(--amber);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  background:linear-gradient(transparent,var(--bg) 30%)}
+.bar form{max-width:860px;margin:0 auto;display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px}
+.bar label{color:var(--amber)}
+.bar input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font:inherit;outline:none}
+.bar input::placeholder{color:var(--muted)}
+.bar button{font:inherit;font-weight:700;color:var(--bg);background:var(--amber);border:0;border-radius:8px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.chips{max-width:860px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chips button{flex:none;font:inherit;font-size:12px;color:var(--teal);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer}
+.buddy{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:150px;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+.bubble{max-width:250px;background:var(--paper);color:var(--ink-dark);font-weight:700;font-size:14px;line-height:1.35;border-radius:14px;padding:12px 14px;position:relative;
+  opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.bubble.on{opacity:1;transform:none}
+.bubble::after{content:"";position:absolute;right:28px;bottom:-8px;border:8px solid transparent;border-top-color:var(--paper);border-bottom:0}
+
+@keyframes bob{50%{transform:translateY(-4px)}}
+
+.skip{color:var(--muted);font-size:12px;margin-top:6px}
+.fade{animation:fadein .35s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* versão estática */
+#static{max-width:860px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left))}
+#static h1{font-family:var(--display);font-size:clamp(40px,8vw,72px);margin:6px 0;color:var(--amber)}
+#static h2{font-family:var(--display);font-size:24px;margin:4px 0 8px}
+#static .s-kicker{color:var(--teal);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0}
+#static .s-sec{border-top:1px solid var(--line);padding:22px 0}
+#static img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px;display:block}
+#static .s-note{color:var(--muted);font-size:12px}
+#static .note{color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:8px;padding:8px 12px}
+.js #static{display:none}
+.js.tldr #static{display:block}
+.js.tldr #term,.js.tldr .bar,.js.tldr .buddy{display:none}
+#term,.bar,.buddy{display:none}
+.js #term,.js .bar,.js .buddy{display:block}
+.js .buddy{display:flex}
+@media (max-width:760px){
+  .js .buddy{display:none}
+  #btn-help{display:none}
+  .brand span{font-size:14px}
+  .pill{font-size:12px;padding:4px 10px}
+  .top nav{flex-wrap:nowrap}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img class="avatar" src="../../assets/registro.png" alt="" width="64" height="64"><span>lorena<b>/</b>kapitzky</span></a>
+  <nav>
+    <button class="pill" id="btn-tldr" type="button">resumo</button>
+    <button class="pill" id="btn-help" type="button">/comandos</button>
+    <a class="pill" href="../" hreflang="en">EN</a>
+  </nav>
+</header>
+<main id="term" class="wrap" aria-live="polite">
+  <div class="card-hello"><span class="ast">✱</span><div><b>Registro está online</b><span>Sou o agente coordenador de IA da Lorena. Vou te mostrar o trabalho dela. Clique em continuar ou digite um comando.</span></div></div>
+  <div id="feed"></div>
+</main>
+<main id="static">
+  <p class="note">Leitura rápida. Tudo numa página, sem animação. <button class="pill" id="back" type="button">Voltar para a versão interativa</button></p>
+  <header class="s-hero"><p class="s-kicker">IA aplicada a negócios.</p><h1>Lorena Kapitzky</h1><p>Entro na operação, entendo o problema do negócio e entrego o sistema que resolve. Finanças, dados e agentes de IA.</p><ul class="tags"><li>Python</li><li>SQL</li><li>Power BI</li><li>Agentes de IA</li><li>FastAPI</li><li>Auditoria</li></ul></header><section class="s-sec"><p class="s-kicker">Projeto principal</p><h2>Painel de gestão integrado ao ERP</h2><p>Sistema web interno para uma distribuidora industrial. Lê o ERP da empresa só em modo leitura e reúne o que antes ficava espalhado em relatórios.</p><ul><li>Telas de clientes, fornecedores, estoque, vendas, contas a pagar e a receber.</li><li>Filtros por período, exportação e lembretes de cobrança em lote.</li><li>Login por perfil, trilha de auditoria e acesso ao ERP só com SELECT.</li><li>9 telas, 118 testes automatizados, CI em todo pull request.</li></ul><img src="../../assets/fig/pt-0.png" alt="Ilustração do painel com dados de exemplo" loading="lazy"></section><section class="s-sec"><p class="s-kicker">IA aplicada</p><h2>Um time de agentes de IA que constrói o painel</h2><p>Um time de 5 agentes que trabalha num quadro Kanban, conversa com a Lorena no Slack e entrega código por pull request, só quando os testes passam.</p><ul><li>O coordenador (sou eu) quebra os pedidos em tarefas de até 1 hora.</li><li>Revisão separada do merge; PRs relacionados entram juntos.</li><li>Rotinas agendadas: resumo da manhã, perguntas de produto, varredura semanal de segurança.</li><li>Cada erro de agente vira uma regra escrita que o time todo segue.</li></ul><img src="../../assets/fig/pt-1.png" alt="Diagrama do fluxo do time de agentes" loading="lazy"><img src="../../assets/fig/pt-2.png" alt="Exemplo de conversa no Slack com o agente coordenador" loading="lazy"></section><section class="s-sec"><p class="s-kicker">Infraestrutura e segurança</p><h2>Servidor próprio, nada exposto na internet</h2><p>O painel e os agentes rodam num servidor privado que só a família acessa, por rede privada.</p><ul><li>Docker Compose, Tailscale com HTTPS, firewall e SSH só com chave.</li><li>Ponte segura até o ERP do escritório, aberta só para o IP privado do servidor.</li><li>Usuário do banco só de leitura e token do GitHub com o mínimo de permissão.</li><li>Snapshots, backups semanais e auditoria de vazamentos.</li></ul><img src="../../assets/fig/pt-3.png" alt="Diagrama simplificado da arquitetura" loading="lazy"></section><section class="s-sec"><p class="s-kicker">Dados</p><h2>Análise dos dados do ERP em SQL</h2><p>Ela mergulhou no banco do ERP para que cada número do painel bata com o que o financeiro reporta.</p><ul><li>Mapeou os CFOPs para separar venda de verdade das outras saídas.</li><li>Validou contagens e totais no banco e analisou os planos de consulta.</li><li>Tratou dados legados, como datas zeradas, sem mexer no ERP.</li></ul><img src="../../assets/fig/pt-4.png" alt="Exemplo simplificado de SQL" loading="lazy"></section><section class="s-sec"><p class="s-kicker">Automação</p><h2>Radar de licitações</h2><p>Uma rotina diária que busca no Portal Nacional de Contratações Públicas (PNCP), filtra o que a empresa vende e manda um resumo no Slack às 7h.</p><ul><li>Roda toda manhã, ninguém precisa lembrar.</li><li>Só as licitações que interessam chegam no Slack.</li></ul><img src="../../assets/fig/pt-5.png" alt="Exemplo de resumo de licitações no Slack" loading="lazy"></section><section class="s-sec"><p class="s-kicker">Automação de auditoria · Grant Thornton</p><h2>De 180 páginas de PDF a um dashboard em 20 minutos</h2><p>Todo mês chegavam 3 PDFs de cerca de 60 páginas com os dados de um contrato de terceirizada. Extrair na mão levava 2 dias.</p><ul><li>Script em Python que extrai os dados sozinho: 2 dias viraram 20 minutos.</li><li>Responsável única pelo dashboard de Power BI da reunião mensal com stakeholders.</li><li>Coordenou a documentação de SOX das filiais da América Latina e dos EUA de uma multinacional com ações nos EUA.</li><li>Comparou a folha com a convenção coletiva e achou hora extra paga a 100% quando deveria ser 50%. Até o financeiro achava que 100% estava certo.</li></ul><img src="../../assets/fig/pt-6.png" alt="Fluxo mensal da automação de auditoria" loading="lazy"></section><section class="s-sec"><p class="s-kicker">Como ela trabalha</p><h2>Quatro regras</h2><div class="cards"><div><h3>Regra onde precisa ser exato</h3><p>Regras fixas para o que precisa estar certo sempre. IA só onde ajuda a decidir.</p></div><div><h3>Duas conferências em cada resposta da IA</h3><p>Primeiro o formato, depois as regras do negócio. O que não passa vai para uma pessoa.</p></div><div><h3>O sistema prepara, a pessoa aprova</h3><p>As automações rascunham, cruzam e apontam. Uma pessoa decide, e o histórico fica registrado.</p></div><div><h3>Medir o trabalho todo</h3><p>Começar pequeno, em casos reais, e medir a revisão que sobra para a equipe, não só o acerto.</p></div></div></section><section class="s-sec"><p class="s-kicker">Competências</p><h2>A caixa de ferramentas</h2><div class="cards"><div><h3>Desenvolvimento</h3><p>Python, FastAPI, TypeScript, Next.js, APIs REST, testes automatizados, Git e CI.</p></div><div><h3>Dados</h3><p>SQL, MySQL, SQLite, integração com ERP, modelagem de dados, dashboards em Power BI.</p></div><div><h3>IA</h3><p>Orquestração de agentes, engenharia de prompt, escolha de modelo por custo, revisão de código gerado por IA.</p></div><div><h3>Infraestrutura</h3><p>Docker, Linux, Tailscale, firewall, mínimo privilégio, backups.</p></div><div><h3>Finanças e auditoria</h3><p>Auditoria interna, SOX, controles internos, risco de crédito, contas a receber, licitações.</p></div><div><h3>Aprendendo</h3><p>Agentic AI e AI Python (DeepLearning.AI). Forward Deployed Engineer e AI Builder com n8n (Udemy, em andamento).</p></div></div></section><section class="s-sec"><p class="s-kicker">Aberta a oportunidades</p><h2>Vagas de Forward Deployed, Solutions e Implementation</h2><p>Em IA, fintechs e software B2B. Remoto, do Brasil, nos horários dos EUA e da Europa. Cidadania italiana.</p><p class="links"><a href="https://www.linkedin.com/in/lorenakdias/">LinkedIn</a><a href="https://github.com/lorenakdias">GitHub</a><a href="../../Lorena-Kapitzky-Portfolio-PT.pdf">Portfólio em PDF</a></p></section><p class="s-note">Todas as telas e mensagens usam dados de exemplo. Os sistemas reais rodam numa rede privada.</p>
+</main>
+<div class="buddy" aria-hidden="true"><div class="bubble" id="bubble"></div><img class="avatar big" src="../../assets/registro.png" alt="" width="64" height="64"></div>
+<div class="bar">
+  <form id="form" autocomplete="off">
+    <label for="cmd">&gt;</label>
+    <input id="cmd" name="cmd" placeholder="continuar ou /ajuda" aria-label="continuar ou /ajuda">
+    <button type="submit">continuar ↵</button>
+  </form>
+  <div class="chips" id="chips"></div>
+</div>
+<script type="application/json" id="data">{"ui": {"tldr": "resumo", "commands": "/comandos", "placeholder": "continuar ou /ajuda", "cont": "continuar", "skip": "clique para pular", "hello_title": "Registro está online", "hello_body": "Sou o agente coordenador de IA da Lorena. Vou te mostrar o trabalho dela. Clique em continuar ou digite um comando.", "help_title": "Comandos", "not_found": "comando não encontrado. Tente /ajuda.", "end": "Isso é tudo. Digite um comando para rever qualquer parte.", "back_term": "Voltar para a versão interativa", "static_note": "Leitura rápida. Tudo numa página, sem animação.", "sample": "Todas as telas e mensagens usam dados de exemplo. Os sistemas reais rodam numa rede privada."}, "intro": {"prompt": "registro, apresenta a lorena. rápido, recrutador não tem tempo.", "lead": "Deixa comigo. Conciliando a carreira dela com as evidências…", "checks": ["6 anos em finanças e auditoria", "Grant Thornton: de 2 dias para 20 min", "Time de 5 agentes de IA · 24 PRs integrados", "0 diferenças em aberto"], "matched": "conciliado", "name": "Lorena Kapitzky", "role": "IA aplicada a negócios.", "tagline": "Entro na operação, entendo o problema do negócio e entrego o sistema que resolve. Finanças, dados e agentes de IA.", "tags": ["Python", "SQL", "Power BI", "Agentes de IA", "FastAPI", "Auditoria"], "quip": "Ela me pediu o portfólio. Eu pedi o balancete primeiro."}, "chapters": [{"cmd": "/painel", "prompt": "mostra o projeto principal", "kicker": "Projeto principal", "title": "Painel de gestão integrado ao ERP", "body": "Sistema web interno para uma distribuidora industrial. Lê o ERP da empresa só em modo leitura e reúne o que antes ficava espalhado em relatórios.", "bullets": ["Telas de clientes, fornecedores, estoque, vendas, contas a pagar e a receber.", "Filtros por período, exportação e lembretes de cobrança em lote.", "Login por perfil, trilha de auditoria e acesso ao ERP só com SELECT.", "9 telas, 118 testes automatizados, CI em todo pull request."], "img": "fig/pt-0.png", "alt": "Ilustração do painel com dados de exemplo", "quip": "Acesso ao ERP só de leitura. Conferi. Duas vezes."}, {"cmd": "/agentes", "prompt": "quem constrói isso?", "kicker": "IA aplicada", "title": "Um time de agentes de IA que constrói o painel", "body": "Um time de 5 agentes que trabalha num quadro Kanban, conversa com a Lorena no Slack e entrega código por pull request, só quando os testes passam.", "bullets": ["O coordenador (sou eu) quebra os pedidos em tarefas de até 1 hora.", "Revisão separada do merge; PRs relacionados entram juntos.", "Rotinas agendadas: resumo da manhã, perguntas de produto, varredura semanal de segurança.", "Cada erro de agente vira uma regra escrita que o time todo segue."], "img": "fig/pt-1.png", "alt": "Diagrama do fluxo do time de agentes", "img2": "fig/pt-2.png", "alt2": "Exemplo de conversa no Slack com o agente coordenador", "quip": "Eu apareço nesse. Coordenador. Nada demais."}, {"cmd": "/infra", "prompt": "onde isso roda?", "kicker": "Infraestrutura e segurança", "title": "Servidor próprio, nada exposto na internet", "body": "O painel e os agentes rodam num servidor privado que só a família acessa, por rede privada.", "bullets": ["Docker Compose, Tailscale com HTTPS, firewall e SSH só com chave.", "Ponte segura até o ERP do escritório, aberta só para o IP privado do servidor.", "Usuário do banco só de leitura e token do GitHub com o mínimo de permissão.", "Snapshots, backups semanais e auditoria de vazamentos."], "img": "fig/pt-3.png", "alt": "Diagrama simplificado da arquitetura", "quip": "Zero portas abertas. Eu saberia."}, {"cmd": "/sql", "prompt": "como os números batem com o negócio?", "kicker": "Dados", "title": "Análise dos dados do ERP em SQL", "body": "Ela mergulhou no banco do ERP para que cada número do painel bata com o que o financeiro reporta.", "bullets": ["Mapeou os CFOPs para separar venda de verdade das outras saídas.", "Validou contagens e totais no banco e analisou os planos de consulta.", "Tratou dados legados, como datas zeradas, sem mexer no ERP."], "img": "fig/pt-4.png", "alt": "Exemplo simplificado de SQL", "quip": "CFOP. Agora eu sonho com isso."}, {"cmd": "/radar", "prompt": "tem algo no piloto automático?", "kicker": "Automação", "title": "Radar de licitações", "body": "Uma rotina diária que busca no Portal Nacional de Contratações Públicas (PNCP), filtra o que a empresa vende e manda um resumo no Slack às 7h.", "bullets": ["Roda toda manhã, ninguém precisa lembrar.", "Só as licitações que interessam chegam no Slack."], "img": "fig/pt-5.png", "alt": "Exemplo de resumo de licitações no Slack", "quip": "7h, todo dia. Eu não durmo mesmo."}, {"cmd": "/auditoria", "prompt": "e antes disso tudo?", "kicker": "Automação de auditoria · Grant Thornton", "title": "De 180 páginas de PDF a um dashboard em 20 minutos", "body": "Todo mês chegavam 3 PDFs de cerca de 60 páginas com os dados de um contrato de terceirizada. Extrair na mão levava 2 dias.", "bullets": ["Script em Python que extrai os dados sozinho: 2 dias viraram 20 minutos.", "Responsável única pelo dashboard de Power BI da reunião mensal com stakeholders.", "Coordenou a documentação de SOX das filiais da América Latina e dos EUA de uma multinacional com ações nos EUA.", "Comparou a folha com a convenção coletiva e achou hora extra paga a 100% quando deveria ser 50%. Até o financeiro achava que 100% estava certo."], "img": "fig/pt-6.png", "alt": "Fluxo mensal da automação de auditoria", "quip": "Hora extra a 100% quando a convenção dizia 50%. Ela pegou."}, {"cmd": "/metodo", "prompt": "como ela trabalha?", "kicker": "Como ela trabalha", "title": "Quatro regras", "cards": [["Regra onde precisa ser exato", "Regras fixas para o que precisa estar certo sempre. IA só onde ajuda a decidir."], ["Duas conferências em cada resposta da IA", "Primeiro o formato, depois as regras do negócio. O que não passa vai para uma pessoa."], ["O sistema prepara, a pessoa aprova", "As automações rascunham, cruzam e apontam. Uma pessoa decide, e o histórico fica registrado."], ["Medir o trabalho todo", "Começar pequeno, em casos reais, e medir a revisão que sobra para a equipe, não só o acerto."]], "quip": "O sistema prepara, a pessoa aprova. Até eu."}, {"cmd": "/stack", "prompt": "o que tem na caixa de ferramentas?", "kicker": "Competências", "title": "A caixa de ferramentas", "cards": [["Desenvolvimento", "Python, FastAPI, TypeScript, Next.js, APIs REST, testes automatizados, Git e CI."], ["Dados", "SQL, MySQL, SQLite, integração com ERP, modelagem de dados, dashboards em Power BI."], ["IA", "Orquestração de agentes, engenharia de prompt, escolha de modelo por custo, revisão de código gerado por IA."], ["Infraestrutura", "Docker, Linux, Tailscale, firewall, mínimo privilégio, backups."], ["Finanças e auditoria", "Auditoria interna, SOX, controles internos, risco de crédito, contas a receber, licitações."], ["Aprendendo", "Agentic AI e AI Python (DeepLearning.AI). Forward Deployed Engineer e AI Builder com n8n (Udemy, em andamento)."]], "quip": "Aprendendo agora: agentes no n8n. Estou de olho."}, {"cmd": "/contato", "prompt": "como falo com ela?", "kicker": "Aberta a oportunidades", "title": "Vagas de Forward Deployed, Solutions e Implementation", "body": "Em IA, fintechs e software B2B. Remoto, do Brasil, nos horários dos EUA e da Europa. Cidadania italiana.", "links": [["LinkedIn", "https://www.linkedin.com/in/lorenakdias/"], ["GitHub", "https://github.com/lorenakdias"], ["Portfólio em PDF", "../Lorena-Kapitzky-Portfolio-PT.pdf"]], "quip": "Contrata logo, antes que eu comece a levar o crédito."}], "root": "../../"}</script>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var D=JSON.parse(document.getElementById('data').textContent), U=D.ui, ROOT=D.root;
+var feed=document.getElementById('feed'), input=document.getElementById('cmd'), bubble=document.getElementById('bubble');
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var busy=false, skipping=false, next=0;
+function el(t,c,h){var x=document.createElement(t); if(c)x.className=c; if(h!=null)x.innerHTML=h; return x;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
+function wait(ms){return new Promise(function(r){ if(skipping||reduce) return r(); setTimeout(r,ms);});}
+function down(){window.scrollTo({top:document.body.scrollHeight,behavior:reduce?'auto':'smooth'});}
+async function type(node,text,speed){
+  if(reduce||skipping){node.textContent=text;return;}
+  var c=el('span','caret'); node.textContent=''; node.after(c);
+  for(var i=0;i<text.length;i++){ if(skipping){node.textContent=text;break;} node.textContent+=text[i]; await new Promise(function(r){setTimeout(r,speed);}); }
+  c.remove();
+}
+var small=window.matchMedia('(max-width:760px)');
+function say(text){
+  if(small.matches){ var last=feed.lastElementChild; if(last){ var q=el('div','quip fade'); var im=el('img'); im.src=ROOT+'assets/registro.png'; im.alt=''; q.appendChild(im); q.appendChild(el('span',null,esc(text))); last.appendChild(q); down(); } return; }
+  bubble.textContent=text; bubble.classList.remove('on'); void bubble.offsetWidth; bubble.classList.add('on'); }
+async function userLine(text){
+  var m=el('div','msg'); m.appendChild(el('div','who','@visitor <em>· now</em>'));
+  var u=el('div','user'); m.appendChild(u); feed.appendChild(m); down();
+  await type(u,text,26); await wait(250);
+}
+function agentWrap(){ var m=el('div','msg fade'); m.appendChild(el('div','who','registro <em>· AI agent</em>')); feed.appendChild(m); return m; }
+async function reveal(nodes,container,gap){ for(var i=0;i<nodes.length;i++){ nodes[i].classList.add('fade'); container.appendChild(nodes[i]); down(); await wait(gap); } }
+function img(src,alt){ var i=el('img'); i.src=ROOT+'assets/'+src; i.alt=alt; i.loading='lazy'; i.onload=down; return i; }
+
+async function intro(){
+  var I=D.intro;
+  await userLine(I.prompt);
+  var m=agentWrap(); var lead=el('div','agent'); lead.innerHTML='<span class="dot">● </span>'; var lt=el('span'); lead.appendChild(lt); m.appendChild(lead);
+  await type(lt,I.lead,18); await wait(300);
+  for(var i=0;i<I.checks.length;i++){
+    var row=el('div','check fade','<span class="ok">✓</span><span>'+esc(I.checks[i])+'</span><span class="tag">'+esc(I.matched)+'</span>');
+    m.appendChild(row); down(); await wait(420);
+  }
+  var h=el('div','fade'); h.innerHTML='<h1 class="hero-name">'+esc(I.name)+'</h1><p class="hero-role">'+esc(I.role)+'</p><p class="hero-tag">'+esc(I.tagline)+'</p><ul class="tags">'+I.tags.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>';
+  m.appendChild(h); down(); say(I.quip);
+}
+async function chapter(ch){
+  await userLine(ch.prompt);
+  var m=agentWrap(); var b=el('div','block'); m.appendChild(b);
+  var nodes=[el('div','kicker',esc(ch.kicker)), el('h2',null,esc(ch.title))];
+  if(ch.body) nodes.push(el('p',null,esc(ch.body)));
+  await reveal(nodes,b,220);
+  if(ch.bullets){ var ul=el('ul'); b.appendChild(ul); await reveal(ch.bullets.map(function(t){return el('li',null,esc(t));}),ul,260); }
+  if(ch.cards){ var g=el('div','cards'); b.appendChild(g); await reveal(ch.cards.map(function(c){return el('div',null,'<h3>'+esc(c[0])+'</h3><p>'+esc(c[1])+'</p>');}),g,180); }
+  if(ch.links){ var p=el('p','links'); ch.links.forEach(function(l){ var a=el('a',null,esc(l[0])); a.href=/^http/.test(l[1])?l[1]:ROOT+l[1].replace('../',''); if(/^http/.test(l[1])){a.target='_blank';a.rel='noopener';} p.appendChild(a); }); await reveal([p],b,0); }
+  if(ch.img) await reveal([img(ch.img,ch.alt)],b,0);
+  if(ch.img2) await reveal([img(ch.img2,ch.alt2)],b,0);
+  say(ch.quip);
+}
+function help(){
+  var m=agentWrap(); var b=el('div','block'); b.appendChild(el('div','kicker',esc(U.help_title)));
+  var g=el('div','help');
+  D.chapters.forEach(function(ch,i){ var r=el('div'); var bt=el('button',null,esc(ch.cmd)); bt.type='button'; bt.onclick=function(){run(ch.cmd);}; r.appendChild(bt); r.appendChild(el('span',null,' '+esc(ch.kicker))); g.appendChild(r); });
+  var r2=el('div'); var t2=el('button',null,'/tldr'); t2.type='button'; t2.onclick=function(){run('/tldr');}; r2.appendChild(t2); r2.appendChild(el('span',null,' '+esc(U.tldr))); g.appendChild(r2);
+  b.appendChild(g); m.appendChild(b); down();
+}
+async function run(raw){
+  var cmd=(raw||'').trim().toLowerCase();
+  if(busy){ skipping=true; return; }
+  busy=true; skipping=false; input.value='';
+  try{
+    if(cmd===''||cmd==='continue'||cmd==='continuar'||cmd==='c'){
+      if(next<D.chapters.length){ await chapter(D.chapters[next]); next++; }
+      else { var m=agentWrap(); m.appendChild(el('div','agent fade',esc(U.end))); down(); }
+    } else if(cmd==='/help'||cmd==='/ajuda'||cmd==='help'||cmd==='ajuda'||cmd==='/commands'||cmd==='/comandos'){ help(); }
+    else if(cmd==='/tldr'||cmd==='/resumo'){ document.documentElement.classList.add('tldr'); window.scrollTo(0,0); }
+    else {
+      var idx=D.chapters.findIndex(function(ch){return ch.cmd===cmd||ch.cmd===('/'+cmd);});
+      if(idx>=0){ await chapter(D.chapters[idx]); next=Math.max(next,idx+1); }
+      else { var m2=agentWrap(); m2.appendChild(el('div','err fade',esc(cmd)+': '+esc(U.not_found))); down(); }
+    }
+  } finally { busy=false; skipping=false; }
+}
+document.getElementById('form').addEventListener('submit',function(ev){ev.preventDefault(); run(input.value);});
+document.getElementById('btn-help').addEventListener('click',function(){run('/help');});
+document.getElementById('btn-tldr').addEventListener('click',function(){ document.documentElement.classList.toggle('tldr'); window.scrollTo(0,0); });
+document.getElementById('back').addEventListener('click',function(){ document.documentElement.classList.remove('tldr'); });
+document.addEventListener('click',function(ev){ if(busy && !ev.target.closest('.bar')) skipping=true; });
+var chips=document.getElementById('chips');
+D.chapters.forEach(function(ch){ var b=el('button',null,esc(ch.cmd)); b.type='button'; b.onclick=function(){run(ch.cmd);}; chips.appendChild(b); });
+busy=true; intro().finally(function(){busy=false;skipping=false;});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lorena Kapitzky · Applied AI for business</title>
+<meta name="description" content="Applied AI for business: finance, data and AI agents. ERP-integrated dashboard, a 5-agent AI team, audit automation with Python and Power BI.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lorena Kapitzky · Applied AI for business">
+<meta property="og:description" content="Applied AI for business: finance, data and AI agents. ERP-integrated dashboard, a 5-agent AI team, audit automation with Python and Power BI.">
+<meta property="og:url" content="https://lorenakdias.github.io/portfolio/">
+<meta property="og:image" content="https://lorenakdias.github.io/portfolio/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: feed de terminal centralizado, barra de comando fixa embaixo, mascote Registro à direita (desktop) */
+:root{
+  --bg:#0B1A1D; --panel:#102429; --line:#1F3B42; --ink:#DCE8E6; --muted:#8FA9AC;
+  --teal:#4FBCC2; --teal-dark:#2A7F86; --amber:#E3A33B; --green:#5CC48D; --paper:#F2F5F4;
+  --visor:#BFEFF1; --ink-dark:#0B1A1D;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace; --display:'Space Grotesk',Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font-family:var(--mono);font-size:15px;line-height:1.6;margin:0;
+  background-image:radial-gradient(circle at 1px 1px, rgba(79,188,194,.07) 1px, transparent 0);background-size:22px 22px}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left));background:rgba(11,26,29,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none}
+.avatar{image-rendering:pixelated;border-radius:6px;width:28px;height:28px;border:1px solid var(--line)}
+.avatar.big{width:72px;height:72px;border-radius:14px;border:2px solid var(--teal-dark);animation:bob 2.4s ease-in-out infinite}
+.quip{display:flex;gap:10px;align-items:center;margin-top:12px;color:var(--muted);font-style:italic;font-size:13px}
+.quip img{width:28px;height:28px;image-rendering:pixelated;border-radius:6px;flex:none}
+.brand b{color:var(--amber);font-weight:700}
+.top nav{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font:inherit;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;text-decoration:none}
+.pill:hover{border-color:var(--teal)}
+.wrap{max-width:860px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right)) 170px max(16px,env(safe-area-inset-left))}
+.card-hello{border:1px solid var(--amber);border-radius:12px;padding:14px 18px;max-width:440px;display:flex;gap:12px}
+.card-hello .ast{color:var(--amber);font-size:20px;line-height:1.2}
+.card-hello b{display:block}
+.card-hello span{color:var(--muted);font-size:13px}
+.msg{margin:22px 0 0}
+.who{color:var(--amber);font-size:13px}
+.who em{color:var(--muted);font-style:normal}
+.user{color:var(--ink)}
+.user::before{content:"> ";color:var(--amber)}
+.agent{color:var(--ink)}
+.agent .dot{color:var(--teal)}
+.check{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.check .ok{color:var(--green)}
+.check .tag{color:var(--muted);font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 6px}
+.hero-name{font-family:var(--display);font-weight:700;font-size:clamp(52px,12vw,112px);line-height:.95;letter-spacing:-2px;margin:26px 0 10px;
+  color:transparent;-webkit-text-stroke:2px var(--amber);text-shadow:6px 6px 0 rgba(42,127,134,.55);word-break:break-word}
+.hero-role{font-family:var(--display);font-size:clamp(22px,3.4vw,30px);font-weight:700;margin:0;color:var(--amber)}
+.hero-tag{font-size:16px;max-width:62ch;margin:8px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 0}
+.tags li{font-size:12px;color:var(--teal);border:1px solid var(--teal-dark);border-radius:6px;padding:3px 10px}
+.block{border-left:2px solid var(--teal-dark);padding:4px 0 4px 16px;margin-top:10px}
+.kicker{color:var(--teal);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.block h2{font-family:var(--display);font-size:clamp(22px,3.2vw,30px);line-height:1.15;margin:4px 0 8px;text-wrap:balance}
+.block p{margin:0 0 8px;max-width:68ch}
+.block ul{margin:0;padding-left:18px}
+.block li{margin:4px 0}
+.block li::marker{content:"✓  ";color:var(--green)}
+.block img{display:block;max-width:100%;height:auto;margin-top:14px;border:1px solid var(--line);border-radius:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px}
+.cards div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.cards h3{font-family:var(--display);font-size:16px;margin:0 0 4px;color:var(--amber)}
+.cards p{margin:0;color:var(--muted);font-size:13px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.links a{color:var(--bg);background:var(--amber);border-radius:6px;padding:7px 14px;text-decoration:none;font-weight:700;font-size:13px}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 16px;margin-top:6px}
+.help button{all:unset;cursor:pointer;color:var(--teal)}
+.help button:hover{text-decoration:underline}
+.help span{color:var(--muted)}
+.err{color:#E58A7F}
+.caret{display:inline-block;width:8px;height:1.05em;background:var(--amber);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  background:linear-gradient(transparent,var(--bg) 30%)}
+.bar form{max-width:860px;margin:0 auto;display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px}
+.bar label{color:var(--amber)}
+.bar input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font:inherit;outline:none}
+.bar input::placeholder{color:var(--muted)}
+.bar button{font:inherit;font-weight:700;color:var(--bg);background:var(--amber);border:0;border-radius:8px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.chips{max-width:860px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chips button{flex:none;font:inherit;font-size:12px;color:var(--teal);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer}
+.buddy{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:150px;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+.bubble{max-width:250px;background:var(--paper);color:var(--ink-dark);font-weight:700;font-size:14px;line-height:1.35;border-radius:14px;padding:12px 14px;position:relative;
+  opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.bubble.on{opacity:1;transform:none}
+.bubble::after{content:"";position:absolute;right:28px;bottom:-8px;border:8px solid transparent;border-top-color:var(--paper);border-bottom:0}
+
+@keyframes bob{50%{transform:translateY(-4px)}}
+
+.skip{color:var(--muted);font-size:12px;margin-top:6px}
+.fade{animation:fadein .35s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* versão estática */
+#static{max-width:860px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left))}
+#static h1{font-family:var(--display);font-size:clamp(40px,8vw,72px);margin:6px 0;color:var(--amber)}
+#static h2{font-family:var(--display);font-size:24px;margin:4px 0 8px}
+#static .s-kicker{color:var(--teal);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0}
+#static .s-sec{border-top:1px solid var(--line);padding:22px 0}
+#static img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px;display:block}
+#static .s-note{color:var(--muted);font-size:12px}
+#static .note{color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:8px;padding:8px 12px}
+.js #static{display:none}
+.js.tldr #static{display:block}
+.js.tldr #term,.js.tldr .bar,.js.tldr .buddy{display:none}
+#term,.bar,.buddy{display:none}
+.js #term,.js .bar,.js .buddy{display:block}
+.js .buddy{display:flex}
+@media (max-width:760px){
+  .js .buddy{display:none}
+  #btn-help{display:none}
+  .brand span{font-size:14px}
+  .pill{font-size:12px;padding:4px 10px}
+  .top nav{flex-wrap:nowrap}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img class="avatar" src="../assets/registro.png" alt="" width="64" height="64"><span>lorena<b>/</b>kapitzky</span></a>
+  <nav>
+    <button class="pill" id="btn-tldr" type="button">tl;dr</button>
+    <button class="pill" id="btn-help" type="button">/commands</button>
+    <a class="pill" href="pt/" hreflang="pt-BR">PT</a>
+  </nav>
+</header>
+<main id="term" class="wrap" aria-live="polite">
+  <div class="card-hello"><span class="ast">✱</span><div><b>Registro is online</b><span>I&#x27;m Lorena&#x27;s AI coordinator agent. I&#x27;ll walk you through her work. Press continue or type a command.</span></div></div>
+  <div id="feed"></div>
+</main>
+<main id="static">
+  <p class="note">Quick read. Everything on one page, no animation. <button class="pill" id="back" type="button">Back to the interactive view</button></p>
+  <header class="s-hero"><p class="s-kicker">Applied AI for business.</p><h1>Lorena Kapitzky</h1><p>I get inside the operation, understand the business problem and ship the system that fixes it. Finance, data and AI agents.</p><ul class="tags"><li>Python</li><li>SQL</li><li>Power BI</li><li>AI agents</li><li>FastAPI</li><li>Audit</li></ul></header><section class="s-sec"><p class="s-kicker">Main project</p><h2>ERP-integrated management dashboard</h2><p>Internal web app for an industrial distributor. It reads the company ERP in read-only mode and brings together what used to be scattered across reports.</p><ul><li>Screens for customers, suppliers, inventory, sales, payables and receivables.</li><li>Date-range filters, export and batch payment reminders.</li><li>Role-based login, audit trail and SELECT-only ERP access.</li><li>9 screens, 118 automated tests, CI on every pull request.</li></ul><img src="../assets/fig/en-0.png" alt="Dashboard illustration with sample data" loading="lazy"></section><section class="s-sec"><p class="s-kicker">Applied AI</p><h2>An AI agent team that builds the dashboard</h2><p>A team of 5 agents that works from a Kanban board, talks to Lorena on Slack and ships code through pull requests, only when tests pass.</p><ul><li>The coordinator (that&#x27;s me) splits requests into cards of up to 1 hour.</li><li>Review is separate from merge; related PRs merge as a group.</li><li>Scheduled jobs: morning summary, product questions, weekly security scan.</li><li>Every agent mistake becomes a written rule the whole team follows.</li></ul><img src="../assets/fig/en-1.png" alt="Diagram of the AI agent team workflow" loading="lazy"><img src="../assets/fig/en-2.png" alt="Sample Slack conversation with the coordinator agent" loading="lazy"></section><section class="s-sec"><p class="s-kicker">Infrastructure and security</p><h2>Self-hosted, nothing exposed to the internet</h2><p>The dashboard and the agents run on a private server that only the family can reach, over a private network.</p><ul><li>Docker Compose, Tailscale with HTTPS, firewall and key-only SSH.</li><li>Secure bridge to the office ERP, open only to the server&#x27;s private IP.</li><li>Read-only database user and a least-privilege GitHub token.</li><li>Snapshots, weekly backups and leak audits.</li></ul><img src="../assets/fig/en-3.png" alt="Simplified architecture diagram" loading="lazy"></section><section class="s-sec"><p class="s-kicker">Data</p><h2>ERP data analysis in SQL</h2><p>She dug into the ERP database so every number on the dashboard matches what finance reports.</p><ul><li>Mapped Brazilian fiscal codes (CFOP) to separate real sales from other outflows.</li><li>Validated counts and totals in the database and analyzed query plans.</li><li>Handled legacy data, like zero dates, without touching the ERP.</li></ul><img src="../assets/fig/en-4.png" alt="Simplified SQL example" loading="lazy"></section><section class="s-sec"><p class="s-kicker">Automation</p><h2>Public tender radar</h2><p>A daily job that searches Brazil&#x27;s national procurement portal (PNCP), filters for what the company sells and posts a summary on Slack at 7 a.m.</p><ul><li>Runs every morning, no one has to remember.</li><li>Only matching tenders make it to Slack.</li></ul><img src="../assets/fig/en-5.png" alt="Sample tender summary on Slack" loading="lazy"></section><section class="s-sec"><p class="s-kicker">Audit automation · Grant Thornton</p><h2>From 180 PDF pages to a dashboard in 20 minutes</h2><p>Every month, 3 PDFs of about 60 pages arrived with the data for an outsourced-services contract. Extracting it by hand took 2 days.</p><ul><li>Python script that extracts the data automatically: 2 days became 20 minutes.</li><li>Sole owner of the Power BI dashboard used in the monthly stakeholder meeting.</li><li>Coordinated SOX documentation across Latin American and US subsidiaries of a US-listed manufacturer.</li><li>Compared a payroll against the collective agreement and found overtime paid at 100% when it should be 50%. Even the finance manager thought 100% was right.</li></ul><img src="../assets/fig/en-6.png" alt="Monthly audit automation flow" loading="lazy"></section><section class="s-sec"><p class="s-kicker">How she works</p><h2>Four rules</h2><div class="cards"><div><h3>Rules where it must be exact</h3><p>Fixed rules for what has to be right every time. AI only where judgment helps.</p></div><div><h3>Two checks on every AI output</h3><p>First the format, then the business rules. Anything that fails goes to a person.</p></div><div><h3>The system prepares, people approve</h3><p>Automations draft, match and flag. A person decides, and the history stays recorded.</p></div><div><h3>Measure the whole job</h3><p>Start small on real cases and measure the review work left for the team, not just accuracy.</p></div></div></section><section class="s-sec"><p class="s-kicker">Skills</p><h2>The toolbox</h2><div class="cards"><div><h3>Development</h3><p>Python, FastAPI, TypeScript, Next.js, REST APIs, automated tests, Git and CI.</p></div><div><h3>Data</h3><p>SQL, MySQL, SQLite, ERP integration, data modeling, Power BI dashboards.</p></div><div><h3>AI</h3><p>Agent orchestration, prompt engineering, cost-aware model selection, reviewing AI-generated code.</p></div><div><h3>Infrastructure</h3><p>Docker, Linux, Tailscale, firewalls, least privilege, backups.</p></div><div><h3>Finance and audit</h3><p>Internal audit, SOX, internal controls, credit risk, accounts receivable, public procurement.</p></div><div><h3>Learning</h3><p>Agentic AI and AI Python (DeepLearning.AI). Forward Deployed Engineer and AI Builder with n8n (Udemy, in progress).</p></div></div></section><section class="s-sec"><p class="s-kicker">Open to work</p><h2>Forward Deployed, Solutions and Implementation roles</h2><p>In AI, fintech and B2B software. Remote, based in Brazil, available on US and European hours. Italian citizen.</p><p class="links"><a href="https://www.linkedin.com/in/lorenakdias/">LinkedIn</a><a href="https://github.com/lorenakdias">GitHub</a><a href="../Lorena-Kapitzky-Portfolio-EN.pdf">Portfolio PDF</a></p></section><p class="s-note">All screens and messages use sample data. The real systems run on a private network.</p>
+</main>
+<div class="buddy" aria-hidden="true"><div class="bubble" id="bubble"></div><img class="avatar big" src="../assets/registro.png" alt="" width="64" height="64"></div>
+<div class="bar">
+  <form id="form" autocomplete="off">
+    <label for="cmd">&gt;</label>
+    <input id="cmd" name="cmd" placeholder="continue or /help" aria-label="continue or /help">
+    <button type="submit">continue ↵</button>
+  </form>
+  <div class="chips" id="chips"></div>
+</div>
+<script type="application/json" id="data">{"ui": {"tldr": "tl;dr", "commands": "/commands", "placeholder": "continue or /help", "cont": "continue", "skip": "click to skip", "hello_title": "Registro is online", "hello_body": "I'm Lorena's AI coordinator agent. I'll walk you through her work. Press continue or type a command.", "help_title": "Commands", "not_found": "command not found. Try /help.", "end": "That's everything. Type a command to revisit any part.", "back_term": "Back to the interactive view", "static_note": "Quick read. Everything on one page, no animation.", "sample": "All screens and messages use sample data. The real systems run on a private network."}, "intro": {"prompt": "registro, introduce lorena. keep it short, recruiters are busy.", "lead": "On it. Reconciling her career against the evidence…", "checks": ["6 years in finance and audit", "Grant Thornton: 2 days → 20 min", "5-agent AI team · 24 PRs merged", "0 open differences"], "matched": "matched", "name": "Lorena Kapitzky", "role": "Applied AI for business.", "tagline": "I get inside the operation, understand the business problem and ship the system that fixes it. Finance, data and AI agents.", "tags": ["Python", "SQL", "Power BI", "AI agents", "FastAPI", "Audit"], "quip": "She asked me to build her portfolio. I asked for the trial balance first."}, "chapters": [{"cmd": "/dashboard", "prompt": "show the main project", "kicker": "Main project", "title": "ERP-integrated management dashboard", "body": "Internal web app for an industrial distributor. It reads the company ERP in read-only mode and brings together what used to be scattered across reports.", "bullets": ["Screens for customers, suppliers, inventory, sales, payables and receivables.", "Date-range filters, export and batch payment reminders.", "Role-based login, audit trail and SELECT-only ERP access.", "9 screens, 118 automated tests, CI on every pull request."], "img": "fig/en-0.png", "alt": "Dashboard illustration with sample data", "quip": "Read-only access to the ERP. I checked. Twice."}, {"cmd": "/agents", "prompt": "who builds it?", "kicker": "Applied AI", "title": "An AI agent team that builds the dashboard", "body": "A team of 5 agents that works from a Kanban board, talks to Lorena on Slack and ships code through pull requests, only when tests pass.", "bullets": ["The coordinator (that's me) splits requests into cards of up to 1 hour.", "Review is separate from merge; related PRs merge as a group.", "Scheduled jobs: morning summary, product questions, weekly security scan.", "Every agent mistake becomes a written rule the whole team follows."], "img": "fig/en-1.png", "alt": "Diagram of the AI agent team workflow", "img2": "fig/en-2.png", "alt2": "Sample Slack conversation with the coordinator agent", "quip": "I'm in this one. Coordinator. No big deal."}, {"cmd": "/infra", "prompt": "where does it run?", "kicker": "Infrastructure and security", "title": "Self-hosted, nothing exposed to the internet", "body": "The dashboard and the agents run on a private server that only the family can reach, over a private network.", "bullets": ["Docker Compose, Tailscale with HTTPS, firewall and key-only SSH.", "Secure bridge to the office ERP, open only to the server's private IP.", "Read-only database user and a least-privilege GitHub token.", "Snapshots, weekly backups and leak audits."], "img": "fig/en-3.png", "alt": "Simplified architecture diagram", "quip": "Zero open ports. I would know."}, {"cmd": "/sql", "prompt": "how do the numbers match the business?", "kicker": "Data", "title": "ERP data analysis in SQL", "body": "She dug into the ERP database so every number on the dashboard matches what finance reports.", "bullets": ["Mapped Brazilian fiscal codes (CFOP) to separate real sales from other outflows.", "Validated counts and totals in the database and analyzed query plans.", "Handled legacy data, like zero dates, without touching the ERP."], "img": "fig/en-4.png", "alt": "Simplified SQL example", "quip": "CFOP codes. I dream in them now."}, {"cmd": "/radar", "prompt": "anything running on autopilot?", "kicker": "Automation", "title": "Public tender radar", "body": "A daily job that searches Brazil's national procurement portal (PNCP), filters for what the company sells and posts a summary on Slack at 7 a.m.", "bullets": ["Runs every morning, no one has to remember.", "Only matching tenders make it to Slack."], "img": "fig/en-5.png", "alt": "Sample tender summary on Slack", "quip": "7 a.m., every day. I don't sleep anyway."}, {"cmd": "/audit", "prompt": "and before all this?", "kicker": "Audit automation · Grant Thornton", "title": "From 180 PDF pages to a dashboard in 20 minutes", "body": "Every month, 3 PDFs of about 60 pages arrived with the data for an outsourced-services contract. Extracting it by hand took 2 days.", "bullets": ["Python script that extracts the data automatically: 2 days became 20 minutes.", "Sole owner of the Power BI dashboard used in the monthly stakeholder meeting.", "Coordinated SOX documentation across Latin American and US subsidiaries of a US-listed manufacturer.", "Compared a payroll against the collective agreement and found overtime paid at 100% when it should be 50%. Even the finance manager thought 100% was right."], "img": "fig/en-6.png", "alt": "Monthly audit automation flow", "quip": "100% overtime when the agreement said 50%. She caught it."}, {"cmd": "/how", "prompt": "how does she work?", "kicker": "How she works", "title": "Four rules", "cards": [["Rules where it must be exact", "Fixed rules for what has to be right every time. AI only where judgment helps."], ["Two checks on every AI output", "First the format, then the business rules. Anything that fails goes to a person."], ["The system prepares, people approve", "Automations draft, match and flag. A person decides, and the history stays recorded."], ["Measure the whole job", "Start small on real cases and measure the review work left for the team, not just accuracy."]], "quip": "The system prepares, people approve. Even me."}, {"cmd": "/stack", "prompt": "what's in the toolbox?", "kicker": "Skills", "title": "The toolbox", "cards": [["Development", "Python, FastAPI, TypeScript, Next.js, REST APIs, automated tests, Git and CI."], ["Data", "SQL, MySQL, SQLite, ERP integration, data modeling, Power BI dashboards."], ["AI", "Agent orchestration, prompt engineering, cost-aware model selection, reviewing AI-generated code."], ["Infrastructure", "Docker, Linux, Tailscale, firewalls, least privilege, backups."], ["Finance and audit", "Internal audit, SOX, internal controls, credit risk, accounts receivable, public procurement."], ["Learning", "Agentic AI and AI Python (DeepLearning.AI). Forward Deployed Engineer and AI Builder with n8n (Udemy, in progress)."]], "quip": "Currently learning: n8n agents. I'm watching closely."}, {"cmd": "/contact", "prompt": "how do I reach her?", "kicker": "Open to work", "title": "Forward Deployed, Solutions and Implementation roles", "body": "In AI, fintech and B2B software. Remote, based in Brazil, available on US and European hours. Italian citizen.", "links": [["LinkedIn", "https://www.linkedin.com/in/lorenakdias/"], ["GitHub", "https://github.com/lorenakdias"], ["Portfolio PDF", "Lorena-Kapitzky-Portfolio-EN.pdf"]], "quip": "Hire her before I start taking credit for all of this."}], "root": "../"}</script>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var D=JSON.parse(document.getElementById('data').textContent), U=D.ui, ROOT=D.root;
+var feed=document.getElementById('feed'), input=document.getElementById('cmd'), bubble=document.getElementById('bubble');
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var busy=false, skipping=false, next=0;
+function el(t,c,h){var x=document.createElement(t); if(c)x.className=c; if(h!=null)x.innerHTML=h; return x;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
+function wait(ms){return new Promise(function(r){ if(skipping||reduce) return r(); setTimeout(r,ms);});}
+function down(){window.scrollTo({top:document.body.scrollHeight,behavior:reduce?'auto':'smooth'});}
+async function type(node,text,speed){
+  if(reduce||skipping){node.textContent=text;return;}
+  var c=el('span','caret'); node.textContent=''; node.after(c);
+  for(var i=0;i<text.length;i++){ if(skipping){node.textContent=text;break;} node.textContent+=text[i]; await new Promise(function(r){setTimeout(r,speed);}); }
+  c.remove();
+}
+var small=window.matchMedia('(max-width:760px)');
+function say(text){
+  if(small.matches){ var last=feed.lastElementChild; if(last){ var q=el('div','quip fade'); var im=el('img'); im.src=ROOT+'assets/registro.png'; im.alt=''; q.appendChild(im); q.appendChild(el('span',null,esc(text))); last.appendChild(q); down(); } return; }
+  bubble.textContent=text; bubble.classList.remove('on'); void bubble.offsetWidth; bubble.classList.add('on'); }
+async function userLine(text){
+  var m=el('div','msg'); m.appendChild(el('div','who','@visitor <em>· now</em>'));
+  var u=el('div','user'); m.appendChild(u); feed.appendChild(m); down();
+  await type(u,text,26); await wait(250);
+}
+function agentWrap(){ var m=el('div','msg fade'); m.appendChild(el('div','who','registro <em>· AI agent</em>')); feed.appendChild(m); return m; }
+async function reveal(nodes,container,gap){ for(var i=0;i<nodes.length;i++){ nodes[i].classList.add('fade'); container.appendChild(nodes[i]); down(); await wait(gap); } }
+function img(src,alt){ var i=el('img'); i.src=ROOT+'assets/'+src; i.alt=alt; i.loading='lazy'; i.onload=down; return i; }
+
+async function intro(){
+  var I=D.intro;
+  await userLine(I.prompt);
+  var m=agentWrap(); var lead=el('div','agent'); lead.innerHTML='<span class="dot">● </span>'; var lt=el('span'); lead.appendChild(lt); m.appendChild(lead);
+  await type(lt,I.lead,18); await wait(300);
+  for(var i=0;i<I.checks.length;i++){
+    var row=el('div','check fade','<span class="ok">✓</span><span>'+esc(I.checks[i])+'</span><span class="tag">'+esc(I.matched)+'</span>');
+    m.appendChild(row); down(); await wait(420);
+  }
+  var h=el('div','fade'); h.innerHTML='<h1 class="hero-name">'+esc(I.name)+'</h1><p class="hero-role">'+esc(I.role)+'</p><p class="hero-tag">'+esc(I.tagline)+'</p><ul class="tags">'+I.tags.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>';
+  m.appendChild(h); down(); say(I.quip);
+}
+async function chapter(ch){
+  await userLine(ch.prompt);
+  var m=agentWrap(); var b=el('div','block'); m.appendChild(b);
+  var nodes=[el('div','kicker',esc(ch.kicker)), el('h2',null,esc(ch.title))];
+  if(ch.body) nodes.push(el('p',null,esc(ch.body)));
+  await reveal(nodes,b,220);
+  if(ch.bullets){ var ul=el('ul'); b.appendChild(ul); await reveal(ch.bullets.map(function(t){return el('li',null,esc(t));}),ul,260); }
+  if(ch.cards){ var g=el('div','cards'); b.appendChild(g); await reveal(ch.cards.map(function(c){return el('div',null,'<h3>'+esc(c[0])+'</h3><p>'+esc(c[1])+'</p>');}),g,180); }
+  if(ch.links){ var p=el('p','links'); ch.links.forEach(function(l){ var a=el('a',null,esc(l[0])); a.href=/^http/.test(l[1])?l[1]:ROOT+l[1].replace('../',''); if(/^http/.test(l[1])){a.target='_blank';a.rel='noopener';} p.appendChild(a); }); await reveal([p],b,0); }
+  if(ch.img) await reveal([img(ch.img,ch.alt)],b,0);
+  if(ch.img2) await reveal([img(ch.img2,ch.alt2)],b,0);
+  say(ch.quip);
+}
+function help(){
+  var m=agentWrap(); var b=el('div','block'); b.appendChild(el('div','kicker',esc(U.help_title)));
+  var g=el('div','help');
+  D.chapters.forEach(function(ch,i){ var r=el('div'); var bt=el('button',null,esc(ch.cmd)); bt.type='button'; bt.onclick=function(){run(ch.cmd);}; r.appendChild(bt); r.appendChild(el('span',null,' '+esc(ch.kicker))); g.appendChild(r); });
+  var r2=el('div'); var t2=el('button',null,'/tldr'); t2.type='button'; t2.onclick=function(){run('/tldr');}; r2.appendChild(t2); r2.appendChild(el('span',null,' '+esc(U.tldr))); g.appendChild(r2);
+  b.appendChild(g); m.appendChild(b); down();
+}
+async function run(raw){
+  var cmd=(raw||'').trim().toLowerCase();
+  if(busy){ skipping=true; return; }
+  busy=true; skipping=false; input.value='';
+  try{
+    if(cmd===''||cmd==='continue'||cmd==='continuar'||cmd==='c'){
+      if(next<D.chapters.length){ await chapter(D.chapters[next]); next++; }
+      else { var m=agentWrap(); m.appendChild(el('div','agent fade',esc(U.end))); down(); }
+    } else if(cmd==='/help'||cmd==='/ajuda'||cmd==='help'||cmd==='ajuda'||cmd==='/commands'||cmd==='/comandos'){ help(); }
+    else if(cmd==='/tldr'||cmd==='/resumo'){ document.documentElement.classList.add('tldr'); window.scrollTo(0,0); }
+    else {
+      var idx=D.chapters.findIndex(function(ch){return ch.cmd===cmd||ch.cmd===('/'+cmd);});
+      if(idx>=0){ await chapter(D.chapters[idx]); next=Math.max(next,idx+1); }
+      else { var m2=agentWrap(); m2.appendChild(el('div','err fade',esc(cmd)+': '+esc(U.not_found))); down(); }
+    }
+  } finally { busy=false; skipping=false; }
+}
+document.getElementById('form').addEventListener('submit',function(ev){ev.preventDefault(); run(input.value);});
+document.getElementById('btn-help').addEventListener('click',function(){run('/help');});
+document.getElementById('btn-tldr').addEventListener('click',function(){ document.documentElement.classList.toggle('tldr'); window.scrollTo(0,0); });
+document.getElementById('back').addEventListener('click',function(){ document.documentElement.classList.remove('tldr'); });
+document.addEventListener('click',function(ev){ if(busy && !ev.target.closest('.bar')) skipping=true; });
+var chips=document.getElementById('chips');
+D.chapters.forEach(function(ch){ var b=el('button',null,esc(ch.cmd)); b.type='button'; b.onclick=function(){run(ch.cmd);}; chips.appendChild(b); });
+busy=true; intro().finally(function(){busy=false;skipping=false;});
+})();
+</script>
+</body>
+</html>
