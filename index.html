@@ -2,421 +2,218 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Portfolio of Lorena Kapitzky: applied AI for business. Finance, data and AI agents: ERP-integrated dashboard, AI agent team, audit automation with Python and Power BI.">
-<title>Lorena Kapitzky Portfolio</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>
-/* Layout: spec-sheet column, each project a plate with text and image side by side */
-:root{
-  --bg:#f3f5f6; --surface:#ffffff; --ink:#14212b; --muted:#56656f; --line:#d5dde2;
-  --accent:#0f6e74; --accent-soft:#dcefee; --amber:#c27a12; --amber-soft:#f8ead2;
-  --screen:#0f1a22; --screen-2:#182632; --screen-ink:#e3ebef; --screen-mut:#8ea1ad;
-  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0e161c; --surface:#15212a; --ink:#e4ecf0; --muted:#97a8b3; --line:#283843;
-  --accent:#4fbcc2; --accent-soft:#163a3d; --amber:#e6a443; --amber-soft:#3a2b14;
-  --screen:#081016; --screen-2:#122029; --screen-ink:#e3ebef; --screen-mut:#8ea1ad; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0e161c; --surface:#15212a; --ink:#e4ecf0; --muted:#97a8b3; --line:#283843;
-  --accent:#4fbcc2; --accent-soft:#163a3d; --amber:#e6a443; --amber-soft:#3a2b14;
-  --screen:#081016; --screen-2:#122029; --screen-ink:#e3ebef; --screen-mut:#8ea1ad; color-scheme:dark}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;margin:0}
-.wrap{max-width:1080px;margin:0 auto;padding-block:48px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:72px}
-h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
-h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:800;letter-spacing:-.02em}
-h2{font-size:clamp(1.6rem,3.2vw,2.2rem);font-weight:700}
-h3{font-size:1.1rem;font-weight:700}
-p{margin:0;max-width:65ch}
-.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.muted{color:var(--muted)}
-/* hero */
-.hero{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:40px}
-.hero .lead{font-size:1.2rem;margin-top:16px;color:var(--muted)}
-.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.tag{font-family:var(--mono);font-size:.78rem;padding:4px 10px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(120px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.fact{background:var(--surface);padding:16px 20px}
-.fact b{display:block;font-family:var(--display);font-size:2rem;font-variant-numeric:tabular-nums;line-height:1}
-.fact span{font-size:.82rem;color:var(--muted)}
-/* project */
-.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
-.proj.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-.proj.flip .txt{order:2}
-.txt{display:grid;gap:14px;min-width:0}
-.txt ul{margin:0;padding-left:18px;display:grid;gap:6px}
-.stack{display:flex;flex-wrap:wrap;gap:6px}
-.stack span{font-family:var(--mono);font-size:.72rem;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:3px}
-figure{margin:0;min-width:0}
-figcaption{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-top:8px}
-/* panel mock */
-.screen{background:var(--screen);color:var(--screen-ink);border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -20px rgba(10,30,40,.45);font-size:12px;line-height:1.4}
-.bar{display:flex;gap:6px;padding:10px 12px;background:var(--screen-2);align-items:center}
-.bar i{width:9px;height:9px;border-radius:50%;background:#3a4c58;display:block}
-.bar em{font-style:normal;font-family:var(--mono);color:var(--screen-mut);font-size:11px;margin-left:8px}
-.app{display:grid;grid-template-columns:120px 1fr;min-height:300px}
-.side{background:var(--screen-2);padding:12px 8px;display:grid;gap:3px;align-content:start}
-.side div{padding:5px 8px;border-radius:4px;color:var(--screen-mut)}
-.side .on{background:#1f3a44;color:#7fd6db}
-.main{padding:14px;display:grid;gap:12px;min-width:0}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.kpi{background:var(--screen-2);border-radius:6px;padding:8px 10px}
-.kpi small{color:var(--screen-mut);display:block}
-.kpi b{font-size:15px;font-variant-numeric:tabular-nums}
-.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.tbl th{text-align:left;color:var(--screen-mut);font-weight:500;padding:5px 6px;border-bottom:1px solid #263843}
-.tbl td{padding:5px 6px;border-bottom:1px solid #1c2c36}
-.pill{font-size:10px;padding:1px 6px;border-radius:8px}
-.ok{background:#16402f;color:#7fe0aa}.late{background:#47261a;color:#ffad85}.due{background:#43381a;color:#f3cf72}
-.filters{display:flex;gap:6px;flex-wrap:wrap}
-.filters span{border:1px solid #2b3f4b;border-radius:4px;padding:3px 8px;color:var(--screen-mut)}
-svg text{font-family:var(--body)}
-.diagram{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto}
-.diagram svg{display:block;width:100%;min-width:520px;height:auto}
-/* slack mock */
-.slack{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:14px;font-size:14px}
-.msg{display:grid;grid-template-columns:40px 1fr;gap:10px}
-.msg img,.av{width:40px;height:40px;border-radius:6px;image-rendering:pixelated}
-.av{background:var(--amber-soft);color:var(--amber);display:grid;place-items:center;font-weight:700;font-family:var(--display)}
-.msg b{font-weight:600}.msg time{color:var(--muted);font-size:12px;margin-left:6px}
-.msg p{margin-top:2px}
-.card{border-left:3px solid var(--accent);background:var(--bg);padding:8px 12px;margin-top:8px;border-radius:0 6px 6px 0;font-size:13px}
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;border-top:1px solid var(--line);padding-top:32px}
-.skills h3{font-size:.95rem;margin-bottom:8px}
-.skills p{font-size:.92rem;color:var(--muted)}
-.note{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:20px}
-@media (max-width:820px){
-  .hero,.proj,.proj.flip{grid-template-columns:1fr}
-  .proj.flip .txt{order:0}
-  .app{grid-template-columns:1fr}.side{display:none}
-}
-@media (max-width:460px){.kpis{grid-template-columns:1fr 1fr}.kpi:last-child{display:none}}
-</style>
-<meta property="og:type" content="website">
-<meta property="og:title" content="Lorena Kapitzky Portfolio">
-<meta property="og:description" content="Applied AI for business: finance, data and AI agents. ERP-integrated dashboard, a 5-agent AI team, audit automation with Python and Power BI.">
-<meta property="og:url" content="https://lorenakdias.github.io/portfolio/">
-<meta property="og:image" content="https://lorenakdias.github.io/portfolio/assets/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lorena Kapitzky · Reconciliation report</title>
+<meta name="description" content="Applied AI for business: finance, data and AI agents. Every claim on my CV, matched against the evidence.">
+<meta property="og:type" content="website"><meta property="og:title" content="Lorena Kapitzky · Reconciliation report">
+<meta property="og:description" content="Applied AI for business: finance, data and AI agents. Every claim on my CV, matched against the evidence."><meta property="og:url" content="https://lorenakdias.github.io/portfolio/">
+<meta property="og:image" content="https://lorenakdias.github.io/portfolio/assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
-.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;border-top:1px solid var(--line);padding-top:32px}
-.principles .eyebrow{grid-column:1/-1}
-.principles h3{font-size:.95rem;margin-bottom:8px}
-.principles p{font-size:.92rem;color:var(--muted)}
-.contact{background:var(--accent-soft);border-radius:12px;padding:32px;display:grid;gap:14px}
-.contact h2{font-size:clamp(1.4rem,2.6vw,1.9rem)}
-.contact .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
-.contact a{font-family:var(--mono);font-size:.85rem;color:var(--bg);background:var(--accent);padding:8px 14px;border-radius:6px;text-decoration:none}
-.contact a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* Layout: cabeçalho de documento + faixa de totais + livro de conciliação (afirmação | evidência | situação), Registro comentando entre as linhas */
+:root{
+  --paper:#F4F7F6; --sheet:#FFFFFF; --ink:#12343B; --muted:#5B7378; --rule:#D5E1DF;
+  --teal:#2A7F86; --teal-soft:#E2F0EF; --amber:#E3A33B; --marker:rgba(227,163,59,.38);
+  --ok:#1F7A4D; --ok-soft:#E1F3E8; --pend:#A63D32; --pend-soft:#F8E4E1; --slack:#F7F9F9;
+  --display:'Space Grotesk',Arial,sans-serif; --body:Inter,system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0E2226; --sheet:#132D33; --ink:#E6EFEE; --muted:#9DB5B8; --rule:#24464E;
+  --teal:#4FBCC2; --teal-soft:#18414A; --amber:#E3A33B; --marker:rgba(227,163,59,.32);
+  --ok:#5CC48D; --ok-soft:#173A2B; --pend:#E58A7F; --pend-soft:#3D2420; --slack:#18363C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0E2226; --sheet:#132D33; --ink:#E6EFEE; --muted:#9DB5B8; --rule:#24464E;
+  --teal:#4FBCC2; --teal-soft:#18414A; --amber:#E3A33B; --marker:rgba(227,163,59,.32);
+  --ok:#5CC48D; --ok-soft:#173A2B; --pend:#E58A7F; --pend-soft:#3D2420; --slack:#18363C; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 32px;background-attachment:fixed}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.page{max-width:1080px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+.doc{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:22px 24px;display:grid;gap:16px;box-shadow:0 1px 0 var(--rule)}
+.doc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.doc-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+h1{font-family:var(--display);font-size:clamp(34px,6vw,58px);line-height:1.02;letter-spacing:-1px;margin:4px 0 0;text-wrap:balance}
+.lang{font-family:var(--mono);font-size:13px;font-weight:700;border:1px solid var(--rule);border-radius:999px;padding:5px 12px;text-decoration:none;color:var(--ink);white-space:nowrap;justify-self:end}
+.lang:hover{border-color:var(--teal);color:var(--teal)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 24px;margin:0}
+.meta div{min-width:0;border-top:1px dashed var(--rule);padding-top:6px}
+.meta dt{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.meta dd{margin:0;font-weight:600}
+.state{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:13px;font-weight:700;border-radius:6px;padding:2px 10px}
+.state.run{background:var(--pend-soft);color:var(--pend)}
+.state.done{background:var(--ok-soft);color:var(--ok)}
+.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:center;gap:4px 12px;position:sticky;top:max(8px,env(safe-area-inset-top,0px));z-index:3;
+  background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:10px 16px 12px;box-shadow:0 6px 18px rgba(18,52,59,.08)}
+.tot{min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tot span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tot b{font-family:var(--mono);font-size:clamp(20px,3.6vw,26px);font-variant-numeric:tabular-nums;order:-1}
+.tot.open b{color:var(--pend)} .tot.open.zero b{color:var(--ok)}
+.bar{height:6px;border-radius:3px;background:var(--rule);grid-column:1/-1;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--ok));transition:width .5s}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:inherit;font-family:var(--mono);font-size:13px;background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:6px 12px;cursor:pointer}
+.btn:hover{border-color:var(--teal)}
+.msg{display:grid;grid-template-columns:40px 1fr;gap:10px;background:var(--slack);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;max-width:640px}
+.msg img{width:40px;height:40px;border-radius:8px;image-rendering:pixelated}
+.msg .who{font-weight:700;font-size:14px}
+.msg .who small{font-family:var(--mono);font-size:10px;font-weight:700;background:var(--rule);color:var(--muted);border-radius:3px;padding:0 4px;margin-left:4px;vertical-align:2px}
+.msg .who time{font-weight:400;color:var(--muted);font-size:12px;margin-left:6px}
+.msg p{margin:2px 0 0;font-size:15px}
+.ledger{display:grid;gap:14px}
+.ledger-head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr) 130px;gap:16px;padding:0 18px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.row{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:18px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr) 130px;gap:16px;align-items:start}
+.claim{display:grid;gap:6px;min-width:0}
+.claim .n{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.claim h2{font-family:var(--display);font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+.claim h2 span{background-image:linear-gradient(var(--marker),var(--marker));background-repeat:no-repeat;background-size:100% 62%;background-position:0 85%;padding:0 2px}
+.tick{width:30px;height:30px;fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:0}
+.ev{min-width:0}
+.ev h3{font-family:var(--display);font-size:18px;margin:0 0 6px}
+.ev p{margin:0 0 8px;max-width:64ch}
+.ev ul{margin:0 0 8px;padding-left:20px}
+.ev li{margin:3px 0}
+.ev img{display:block;max-width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.cards div{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;min-width:0}
+.cards h4{font-family:var(--display);font-size:15px;margin:0 0 2px;color:var(--teal)}
+.cards p{font-size:14px;color:var(--muted);margin:0}
+.tl{list-style:none;padding:0;margin:0;display:grid;gap:8px;border-left:2px solid var(--teal-soft)}
+.tl li{padding-left:14px;position:relative}
+.tl li::before{content:"";position:absolute;left:-6px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--teal)}
+.tl b{font-family:var(--mono);font-size:13px;color:var(--teal);margin-right:6px}
+.tl em{display:block;font-style:normal;color:var(--muted);font-size:14px}
+.var{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:14px;margin:6px 0 8px;font-variant-numeric:tabular-nums}
+.var td{border-bottom:1px solid var(--rule);padding:6px 4px}
+.var td:last-child{text-align:right;font-weight:700}
+.var tr:last-child td{color:var(--pend)}
+.flag{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ok);background:var(--ok-soft);border-radius:4px;padding:1px 8px}
+.st{justify-self:end;display:grid;justify-items:end;gap:8px}
+.pill{font-family:var(--mono);font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;background:var(--ok-soft);color:var(--ok)}
+.pill::before{content:"✓ "}
+/* estados (o JS marca as linhas como pendentes e concilia ao rolar) */
+.row.pending .ev{opacity:.28;filter:blur(2px)}
+.row.pending .claim h2 span,.row.matching .claim h2 span{background-size:0 62%}
+.row.pending .tick,.row.matching .tick{stroke-dashoffset:30}
+.row.pending .pill{background:var(--pend-soft);color:var(--pend)} .row.pending .pill::before{content:"○ "}
+.row.matching .pill{background:var(--teal-soft);color:var(--teal)} .row.matching .pill::before{content:"… "}
+.row.matching .ev{opacity:.6;filter:blur(1px)}
+.anim .ev{transition:opacity .5s,filter .5s}
+.anim .claim h2 span{transition:background-size .7s ease}
+.anim .tick{transition:stroke-dashoffset .5s .45s ease}
+.row.matched{box-shadow:0 0 0 2px var(--ok-soft)}
+.msg.note{margin-left:auto}
+.msg.hide{display:none}
+.obs{background:var(--sheet);border:1px dashed var(--rule);border-radius:14px;padding:18px;display:grid;gap:8px}
+.obs h2{font-family:var(--display);font-size:22px;margin:0}
+.obs p{margin:0;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:6px 0 0}
+.chips li{font-family:var(--mono);font-size:13px;border:1px solid var(--rule);border-radius:999px;padding:3px 12px}
+.close{background:var(--ink);color:var(--paper);border-radius:14px;padding:24px;display:grid;gap:10px}
+.close h2{font-family:var(--display);font-size:clamp(24px,4vw,34px);margin:0;color:var(--amber);text-wrap:balance}
+.close p{margin:0;max-width:66ch}
+.sign{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;margin-top:8px}
+.sign .line{min-width:220px;border-bottom:1px solid var(--muted);font-family:var(--mono);font-size:12px;color:var(--muted);padding-bottom:4px}
+.close a.cta{font-family:var(--mono);font-weight:700;font-size:14px;text-decoration:none;color:var(--ink);background:var(--amber);border-radius:8px;padding:9px 16px}
+.close .links{display:flex;flex-wrap:wrap;gap:14px}
+.close .links a{color:var(--paper)}
+.note-small{font-size:12px;color:var(--muted);text-align:center}
+@media (max-width:760px){
+  .ledger-head{display:none}
+  .row{grid-template-columns:1fr auto;gap:12px}
+  .row .ev{grid-column:1/-1}
+  .row .st{grid-row:1;grid-column:2}
+  .totals{padding:8px 12px 10px}
+  .tot{gap:2px;flex-direction:column;align-items:flex-start}
+  .doc{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){.anim *{transition:none!important}}
 </style>
 </head>
 <body>
-
-
-<div class="wrap" lang="en">
-
-<header class="hero">
-  <div>
-    <div class="eyebrow">Portfolio · 2026</div>
-    <h1 style="margin-top:12px">Lorena Kapitzky</h1>
-    <p class="lead">I work the Forward Deployed Engineer way: I get inside the operation, understand the business problem and ship a working system. Finance, data and AI agents.</p>
-    <div class="tags">
-      <span class="tag">Python · FastAPI</span><span class="tag">Next.js · TypeScript</span><span class="tag">SQL · MySQL</span><span class="tag">AI agents</span><span class="tag">Power BI</span><span class="tag">Audit &amp; controls</span>
+<div class="page">
+  <header class="doc">
+    <div class="doc-top">
+      <div><div class="doc-kicker">Reconciliation report · Nº 2026-LK</div><h1>Lorena Kapitzky</h1></div>
     </div>
+    <dl class="meta">
+      <div><dt>Subject</dt><dd>Lorena Kapitzky · Applied AI for business</dd></div>
+      <div><dt>Period</dt><dd>2020 – 2026 · Vila Velha, ES · Brazil</dd></div>
+      <div><dt>Prepared by</dt><dd>Registro, AI coordinator agent</dd></div>
+      <div><dt>Status</dt><dd><span class="state done" id="status">✓ Balanced</span></dd></div>
+    </dl>
+    <div class="tools"><button class="btn" id="skip" type="button">Skip to the result ↓</button><button class="btn" id="replay" type="button">↺ Run again</button></div>
+  </header>
+  <div class="totals" role="status" aria-live="polite">
+    <div class="tot"><span>Claims</span><b>10</b></div>
+    <div class="tot"><span>Matched</span><b id="n-matched">10</b></div>
+    <div class="tot open zero" id="box-open"><span>Open</span><b id="n-open">0</b></div>
+    <a class="lang" href="pt/" hreflang="pt-BR" aria-label="Português">PT</a>
+    <div class="bar"><i id="bar" style="width:100%"></i></div>
   </div>
-  <div class="facts" aria-label="Main project in numbers">
-    <div class="fact"><b>9</b><span>screens in the dashboard</span></div>
-    <div class="fact"><b>118</b><span>automated tests</span></div>
-    <div class="fact"><b>24</b><span>pull requests shipped</span></div>
-    <div class="fact"><b>5</b><span>AI agents on the team</span></div>
-  </div>
-</header>
-
-<!-- 1 Painel -->
-<section class="proj">
-  <div class="txt">
-    <div class="eyebrow">Main project</div>
-    <h2>ERP-integrated management dashboard</h2>
-    <p>Internal web app for an industrial distributor. It reads the company ERP in read-only mode and brings together what used to be scattered across reports.</p>
-    <ul>
-      <li>Screens for customers, suppliers, inventory, sales pipeline, accounts payable and receivable.</li>
-      <li>Date-range filters, export and batch payment reminders.</li>
-      <li>Role-based login, audit trail and SELECT-only ERP access.</li>
-      <li>Tests and CI on every pull request.</li>
-    </ul>
-    <div class="stack"><span>FastAPI</span><span>Next.js 16</span><span>MySQL</span><span>SQLite</span><span>Alembic</span><span>GitHub Actions</span></div>
-  </div>
-  <figure>
-    <div class="screen" role="img" aria-label="Illustration of the accounts receivable screen">
-      <div class="bar"><i></i><i></i><i></i><em>dashboard / receivables</em></div>
-      <div class="app">
-        <div class="side">
-          <div>Home</div><div>Customers</div><div>Pipeline</div><div>Inventory</div><div>Suppliers</div><div class="on">Receivables</div><div>Payables</div><div>Sent emails</div><div>Users</div>
-        </div>
-        <div class="main">
-          <div class="filters"><span>Period: Oct 1 – Oct 31</span><span>Status: all</span><span>Export CSV</span></div>
-          <div class="kpis">
-            <div class="kpi"><small>Receivable</small><b>R$ 184,320</b></div>
-            <div class="kpi"><small>Overdue</small><b>R$ 12,940</b></div>
-            <div class="kpi"><small>Invoices</small><b>57</b></div>
-          </div>
-          <table class="tbl">
-            <thead><tr><th>Customer</th><th>Due</th><th>Amount</th><th>Status</th></tr></thead>
-            <tbody>
-              <tr><td>Sample Customer A</td><td>Oct 3</td><td>R$ 4,210</td><td><span class="pill late">Overdue</span></td></tr>
-              <tr><td>Sample Customer B</td><td>Oct 12</td><td>R$ 9,875</td><td><span class="pill ok">Paid</span></td></tr>
-              <tr><td>Sample Customer C</td><td>Oct 18</td><td>R$ 2,340</td><td><span class="pill due">Upcoming</span></td></tr>
-              <tr><td>Sample Customer D</td><td>Oct 25</td><td>R$ 7,600</td><td><span class="pill due">Upcoming</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-    <figcaption>Illustration with sample data. The real dashboard runs on a private network.</figcaption>
-  </figure>
-</section>
-
-<!-- 2 Agentes -->
-<section class="proj flip">
-  <div class="txt">
-    <div class="eyebrow">Applied AI</div>
-    <h2>An AI agent team that builds the dashboard</h2>
-    <p>I set up a team of 5 agents that works from a Kanban board, talks to me on Slack and ships code through pull requests, only when tests pass.</p>
-    <ul>
-      <li>The coordinator, Registro, splits requests into cards of up to 1 hour and assigns them.</li>
-      <li>Review is separate from merge, and related PRs merge as a group to avoid conflicts.</li>
-      <li>Scheduled jobs: morning summary, product questions and a weekly security scan.</li>
-      <li>AI model chosen per role to keep costs down.</li>
-      <li>Every agent mistake became a written rule the whole team follows.</li>
-    </ul>
-    <div class="stack"><span>Hermes Agent</span><span>Kanban</span><span>Slack</span><span>GitHub</span><span>Second brain</span></div>
-  </div>
-  <figure>
-    <div class="diagram">
-      <svg viewBox="0 0 640 380" role="img" aria-label="Agent team diagram: Lorena talks to Registro on Slack; Registro assigns cards to PM, builder, reviewer and security; work becomes a GitHub pull request with CI">
-        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
-        <g style="stroke:var(--muted);stroke-width:1.5;fill:none" marker-end="url(#ar)">
-          <path d="M120 70 H238"/>
-          <path d="M320 128 V160"/>
-          <path d="M320 160 H85 V198" marker-end="url(#ar)"/>
-          <path d="M320 160 H245 V198"/>
-          <path d="M320 160 H395 V198"/>
-          <path d="M320 160 H555 V198"/>
-          <path d="M245 252 V300 H280"/>
-          <path d="M395 252 V300 H362"/>
-        </g>
-        <rect x="20" y="40" width="100" height="60" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)"/>
-        <text x="70" y="66" text-anchor="middle" style="fill:var(--ink);font-weight:600;font-size:14px">Lorena</text>
-        <text x="70" y="84" text-anchor="middle" style="fill:var(--muted);font-size:11px">asks on Slack</text>
-        <rect x="240" y="20" width="160" height="108" rx="10" style="fill:var(--accent-soft);stroke:var(--accent)"/>
-        <image href="data:image/png;base64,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" x="292" y="28" width="56" height="56" style="image-rendering:pixelated"/>
-        <text x="320" y="100" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:14px">Registro</text>
-        <text x="320" y="117" text-anchor="middle" style="fill:var(--muted);font-size:11px">coordinator · Kanban</text>
-        <g style="font-size:12px">
-          <rect x="25" y="200" width="120" height="52" rx="8" style="fill:var(--surface);stroke:var(--line)"/>
-          <text x="85" y="223" text-anchor="middle" style="fill:var(--ink);font-weight:600">PM</text>
-          <text x="85" y="240" text-anchor="middle" style="fill:var(--muted);font-size:10.5px">writes requirements</text>
-          <rect x="185" y="200" width="120" height="52" rx="8" style="fill:var(--surface);stroke:var(--line)"/>
-          <text x="245" y="223" text-anchor="middle" style="fill:var(--ink);font-weight:600">Builder</text>
-          <text x="245" y="240" text-anchor="middle" style="fill:var(--muted);font-size:10.5px">codes and tests</text>
-          <rect x="335" y="200" width="120" height="52" rx="8" style="fill:var(--surface);stroke:var(--line)"/>
-          <text x="395" y="223" text-anchor="middle" style="fill:var(--ink);font-weight:600">Reviewer</text>
-          <text x="395" y="240" text-anchor="middle" style="fill:var(--muted);font-size:10.5px">reviews and approves</text>
-          <rect x="495" y="200" width="120" height="52" rx="8" style="fill:var(--surface);stroke:var(--line)"/>
-          <text x="555" y="223" text-anchor="middle" style="fill:var(--ink);font-weight:600">Security</text>
-          <text x="555" y="240" text-anchor="middle" style="fill:var(--muted);font-size:10.5px">weekly audit</text>
-        </g>
-        <rect x="280" y="278" width="82" height="44" rx="8" style="fill:var(--ink)"/>
-        <text x="321" y="298" text-anchor="middle" style="fill:var(--bg);font-weight:600;font-size:12px">GitHub</text>
-        <text x="321" y="313" text-anchor="middle" style="fill:var(--bg);font-size:10px;opacity:.8">PR + CI</text>
-        <text x="320" y="360" text-anchor="middle" style="fill:var(--muted);font-size:11px">Merge only when tests pass</text>
-      </svg>
-    </div>
-    <figcaption>How one of my requests becomes shipped code.</figcaption>
-  </figure>
-</section>
-
-<!-- 2b Slack -->
-<section class="proj">
-  <div class="txt">
-    <div class="eyebrow">Day to day</div>
-    <h2>Managing the team on Slack</h2>
-    <p>I ask for features in plain language. Registro confirms the scope, opens the cards and tells me when the PR is ready for my approval.</p>
-    <p class="muted">Registro has its own pixel-art avatar so the coordinator stands out on Slack.</p>
-  </div>
-  <figure>
-    <div class="slack" role="img" aria-label="Sample Slack conversation with the coordinator Registro">
-      <div class="msg"><div class="av">L</div><div><b>Lorena</b><time>09:12</time><p>I want to filter receivables by period: a date range or a single date.</p></div></div>
-      <div class="msg"><img src="data:image/png;base64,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" alt=""><div><b>Registro</b><time>09:13</time><p>Got it. I split this into 3 cards: API, screen and tests. The builder starts now.</p>
-        <div class="card"><b>PR ready for review</b><br>Date filter on receivables · CI passed · 6 new tests</div></div></div>
-    </div>
-    <figcaption>Sample conversation.</figcaption>
-  </figure>
-</section>
-
-<!-- 3 Infra -->
-<section class="proj flip">
-  <div class="txt">
-    <div class="eyebrow">Infrastructure and security</div>
-    <h2>Self-hosted, nothing exposed to the internet</h2>
-    <p>I deployed the dashboard and the agents on a VPS that only my family can reach, over a private network.</p>
-    <ul>
-      <li>Docker Compose, Tailscale with HTTPS, firewall and key-only SSH.</li>
-      <li>Secure bridge to the office ERP, open only to the server's private IP.</li>
-      <li>Read-only database user and a least-privilege GitHub token.</li>
-      <li>Snapshots, weekly backups and leak audits.</li>
-    </ul>
-    <div class="stack"><span>Docker</span><span>Tailscale</span><span>ufw</span><span>Linux</span><span>osv-scanner</span></div>
-  </div>
-  <figure>
-    <div class="diagram">
-      <svg viewBox="0 0 640 300" role="img" aria-label="Architecture: family reaches the VPS over Tailscale; the VPS reads the office ERP through a restricted bridge">
-        <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
-        <rect x="200" y="20" width="240" height="200" rx="12" style="fill:var(--accent-soft);stroke:var(--accent);stroke-dasharray:5 4"/>
-        <text x="320" y="44" text-anchor="middle" style="fill:var(--accent);font-family:var(--mono);font-size:11px;letter-spacing:.08em">VPS · FIREWALL</text>
-        <rect x="220" y="60" width="200" height="40" rx="7" style="fill:var(--surface);stroke:var(--line)"/>
-        <text x="320" y="85" text-anchor="middle" style="fill:var(--ink);font-size:12.5px;font-weight:600">Web dashboard (Next.js)</text>
-        <rect x="220" y="110" width="200" height="40" rx="7" style="fill:var(--surface);stroke:var(--line)"/>
-        <text x="320" y="135" text-anchor="middle" style="fill:var(--ink);font-size:12.5px;font-weight:600">API (FastAPI) + SQLite</text>
-        <rect x="220" y="160" width="200" height="40" rx="7" style="fill:var(--surface);stroke:var(--line)"/>
-        <text x="320" y="185" text-anchor="middle" style="fill:var(--ink);font-size:12.5px;font-weight:600">AI agent team</text>
-        <rect x="20" y="80" width="130" height="60" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)"/>
-        <text x="85" y="106" text-anchor="middle" style="fill:var(--ink);font-size:12.5px;font-weight:600">Family</text>
-        <text x="85" y="123" text-anchor="middle" style="fill:var(--muted);font-size:10.5px">phone and laptop</text>
-        <rect x="490" y="80" width="130" height="60" rx="8" style="fill:var(--surface);stroke:var(--line)"/>
-        <text x="555" y="106" text-anchor="middle" style="fill:var(--ink);font-size:12.5px;font-weight:600">ERP (MySQL)</text>
-        <text x="555" y="123" text-anchor="middle" style="fill:var(--muted);font-size:10.5px">at the office</text>
-        <g style="stroke:var(--accent);stroke-width:1.6;fill:none">
-          <path d="M150 110 H198" marker-end="url(#ar2)"/>
-          <path d="M442 130 H488" marker-end="url(#ar2)"/>
-        </g>
-        <text x="174" y="100" text-anchor="middle" style="fill:var(--muted);font-size:10px">Tailscale</text>
-        <text x="465" y="120" text-anchor="middle" style="fill:var(--muted);font-size:10px">read-only</text>
-        <text x="320" y="262" text-anchor="middle" style="fill:var(--muted);font-size:11.5px">No ports open to the internet. Private network access only.</text>
-      </svg>
-    </div>
-    <figcaption>Simplified architecture.</figcaption>
-  </figure>
-</section>
-
-<!-- 4 SQL + radar -->
-<section class="proj">
-  <div class="txt">
-    <div class="eyebrow">Data</div>
-    <h2>ERP data analysis in SQL</h2>
-    <p>I dug into the ERP database so every number on the dashboard matches the business.</p>
-    <ul>
-      <li>Mapped Brazilian fiscal codes (CFOP) and operation types to separate sales from other outflows.</li>
-      <li>Validated counts and totals in the database and analyzed query plans.</li>
-      <li>Handled legacy data, such as zero dates, without changing the ERP.</li>
-    </ul>
-    <div class="stack"><span>MySQL</span><span>DBeaver</span><span>EXPLAIN</span></div>
-  </div>
-  <figure>
-    <div class="screen" style="font-family:var(--mono);font-size:12px">
-      <div class="bar"><i></i><i></i><i></i><em>consulta.sql</em></div>
-      <pre style="margin:0;padding:16px;white-space:pre-wrap;line-height:1.6;color:var(--screen-ink)"><span style="color:#7fd6db">SELECT</span> n.natureza, COUNT(*) <span style="color:#7fd6db">AS</span> notas
-<span style="color:#7fd6db">FROM</span> notas_saida s
-<span style="color:#7fd6db">JOIN</span> naturezas n <span style="color:#7fd6db">ON</span> n.codigo = s.natureza
-<span style="color:#7fd6db">WHERE</span> s.cfop <span style="color:#7fd6db">IN</span> (<span style="color:#f3cf72">'5102'</span>, <span style="color:#f3cf72">'6102'</span>)  <span style="color:#8ea1ad">-- sales only</span>
-<span style="color:#7fd6db">GROUP BY</span> n.natureza;</pre>
-    </div>
-    <figcaption>Simplified example. Table names are illustrative.</figcaption>
-  </figure>
-</section>
-
-<section class="proj flip">
-  <div class="txt">
-    <div class="eyebrow">Automation</div>
-    <h2>Public tender radar</h2>
-    <p>A daily job that searches Brazil's national procurement portal (PNCP), filters for the products the company sells and posts a summary on Slack at 7 a.m.</p>
-    <div class="stack"><span>PNCP</span><span>Scheduling</span><span>Slack</span></div>
-  </div>
-  <figure>
-    <div class="slack" role="img" aria-label="Sample daily tender radar summary">
-      <div class="msg"><img src="data:image/png;base64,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" alt=""><div><b>Tender radar</b><time>07:00</time><p>3 new matching tenders today:</p>
-        <div class="card">Sample city hall · galvanized steel pipes · opens Nov 21</div>
-        <div class="card">Sample public agency · fittings and flanges · opens Nov 25</div>
-        <div class="card">Sample state agency · carbon steel pipes · opens Dec 2</div></div></div>
-    </div>
-    <figcaption>Sample summary.</figcaption>
-  </figure>
-</section>
-
-<!-- 7 Audit automation -->
-<section class="proj">
-  <div class="txt">
-    <div class="eyebrow">Audit automation · Grant Thornton</div>
-    <h2>From 180 PDF pages to a dashboard in 20 minutes</h2>
-    <p>Every month, 3 PDFs of about 60 pages each arrived with the data for an outsourced-services contract. Extracting it by hand took 2 days.</p>
-    <ul><li>Built a Python script that extracts the data automatically: 2 days became 20 minutes.</li><li>Sole owner of the Power BI dashboard used in the monthly stakeholder meeting: contract overruns in value or hours, and hours worked above the permitted limit.</li><li>Audited 30+ expense receipts and service contracts every month.</li><li>At a construction company, compared the payroll against the collective bargaining agreement and found site crews' overtime paid at a 100% premium when the agreement set 50%. Even the finance manager believed 100% was right; the premium was corrected.</li></ul>
-    <div class="stack"><span>Python</span><span>PDF extraction</span><span>Power BI</span><span>Internal audit</span></div>
-  </div>
-  <figure>
-    <div class="diagram">
-      <svg viewBox="0 0 640 300" role="img" aria-label="Monthly flow: 3 PDFs of about 60 pages go into a Python script, which feeds a Power BI dashboard used in the stakeholder meeting. Work time went from 2 days to 20 minutes">
-        <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
-        <g style="stroke:var(--accent);stroke-width:1.6;fill:none" marker-end="url(#ar3)">
-          <path d="M150 80 H178"/><path d="M310 80 H338"/><path d="M470 80 H498"/>
-        </g>
-        <rect x="20" y="40" width="130" height="80" rx="8" style="fill:var(--amber-soft);stroke:var(--amber)"/>
-        <text x="85" y="72" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:600">3 PDFs</text>
-        <text x="85" y="92" text-anchor="middle" style="fill:var(--muted);font-size:11px">~60 pages each</text>
-        <rect x="180" y="40" width="130" height="80" rx="8" style="fill:var(--accent-soft);stroke:var(--accent)"/>
-        <text x="245" y="72" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:600">Python</text>
-        <text x="245" y="92" text-anchor="middle" style="fill:var(--muted);font-size:11px">automatic extraction</text>
-        <rect x="340" y="40" width="130" height="80" rx="8" style="fill:var(--surface);stroke:var(--line)"/>
-        <text x="405" y="72" text-anchor="middle" style="fill:var(--ink);font-size:13px;font-weight:600">Power BI</text>
-        <text x="405" y="92" text-anchor="middle" style="fill:var(--muted);font-size:11px">dashboard</text>
-        <rect x="500" y="40" width="120" height="80" rx="8" style="fill:var(--ink)"/>
-        <text x="560" y="72" text-anchor="middle" style="fill:var(--bg);font-size:13px;font-weight:600">Meeting</text>
-        <text x="560" y="92" text-anchor="middle" style="fill:var(--bg);font-size:11px;opacity:.8">stakeholders</text>
-        <text x="320" y="200" text-anchor="middle" style="fill:var(--ink);font-family:var(--display);font-size:40px;font-weight:800">2 days → 20 min</text>
-        <text x="320" y="232" text-anchor="middle" style="fill:var(--muted);font-size:12px">time to extract the monthly data</text>
-      </svg>
-    </div>
-    <figcaption>Monthly flow, simplified. No client data shown.</figcaption>
-  </figure>
-</section>
-
-<section class="principles" aria-label="How I work">
-  <div class="eyebrow">How I work</div>
-  <div><h3>Rules where it must be exact</h3><p>Fixed rules for what has to be right every time, like what counts as a sale or how a payment matches an invoice. AI only where judgment helps.</p></div>
-  <div><h3>Two checks on every AI output</h3><p>First the format: required fields present and well formed. Then the business rules: the numbers have to make sense. Anything that fails goes to a person.</p></div>
-  <div><h3>The system prepares, people approve</h3><p>Automations draft, match and flag. A person reviews and decides, and the history stays recorded.</p></div>
-  <div><h3>Measure the whole job</h3><p>I start with a small proof of concept on real cases and measure accuracy and the review work left for the team, not just the model's hit rate.</p></div>
-</section>
-
-<section class="skills" aria-label="Skills">
-  <div><h3>Development</h3><p>Python, FastAPI, TypeScript, Next.js, React, REST APIs, automated testing, Git and CI.</p></div>
-  <div><h3>Data</h3><p>SQL, MySQL, SQLite, ERP integration, data modeling and analysis, dashboards.</p></div>
-  <div><h3>AI</h3><p>Agent orchestration, prompt engineering, cost-aware model selection, reviewing AI-generated code.</p></div>
-  <div><h3>Infrastructure and security</h3><p>Docker, Linux, Tailscale, firewalls, least privilege, backups and leak audits.</p></div>
-<div><h3>Finance and audit</h3><p>Internal audit, internal controls, risk assessment, credit risk, accounts receivable, public procurement.</p></div>
-  <div><h3>Learning</h3><p>Agentic AI and AI Python for Beginners (DeepLearning.AI), Forward Deployed Engineer (Udemy, in progress).</p></div>
-</section>
-
-<section class="contact" aria-label="Contact">
-  <div class="eyebrow">Open to work</div>
-  <h2>Forward Deployed, Solutions and Implementation roles</h2>
-  <p>In AI, fintech and B2B software. Remote or in the EU: I'm an Italian citizen, no visa needed.</p>
-  <div class="links"><a href="https://linkedin.com/in/lorenakdias">LinkedIn</a><a href="https://github.com/lorenakdias">GitHub</a><a href="pt/">Versão em português</a></div>
-</section>
-
-
-
-<p class="note">All screens and messages on this page use sample data. The real systems run on a private network and hold confidential company data.</p>
-
+  <div class="msg "><img src="assets/registro.png" alt="" width="40" height="40"><div><div class="who">Registro<small>APP</small><time>now</time></div><p>Starting the reconciliation. I took every claim from Lorena&#x27;s CV and I&#x27;m matching each one against real evidence. Scroll down and watch.</p></div></div>
+  <div class="ledger-head" aria-hidden="true"><span>Claim (from the CV)</span><span>Evidence</span><span style="text-align:right">Status</span></div>
+  <main class="ledger">
+    <article class="row" id="career"><div class="claim"><span class="n">01</span><h2><span>6 years in finance and audit</span></h2><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13.5 9 19 21 5"/></svg></div><div class="ev"><ul class="tl"><li><b>2020 – 2023</b>Financial analyst · Tuboval<em>Receivables, cash flow, credit risk.</em></li><li><b>2023 – 2024</b>Tax planning intern · Hedge<em>SPED and XML data validation.</em></li><li><b>2024 – 2026</b>Internal audit · Grant Thornton Brazil<em>Trainee to Associate II. Controls, data integrity, SOX.</em></li><li><b>2026 – now</b>AR &amp; procurement manager · Tuboval<em>And building the company&#x27;s systems with AI.</em></li></ul></div><div class="st"><span class="pill">matched</span></div></article><div class="msg note" data-for="career"><img src="assets/registro.png" alt="" width="40" height="40"><div><div class="who">Registro<small>APP</small><time>now</time></div><p>Six years, four roles, no gaps. Matched.</p></div></div><article class="row" id="erp"><div class="claim"><span class="n">02</span><h2><span>Builds systems on top of an ERP</span></h2><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13.5 9 19 21 5"/></svg></div><div class="ev"><h3>ERP-integrated management dashboard</h3><p>Internal web app for an industrial distributor. It reads the company ERP in read-only mode and brings together what used to be scattered across reports.</p><ul><li>Screens for customers, suppliers, inventory, sales, payables and receivables.</li><li>Date-range filters, export and batch payment reminders.</li><li>Role-based login, audit trail and SELECT-only ERP access.</li><li>9 screens, 118 automated tests, CI on every pull request.</li></ul><img src="assets/fig/en-0.png" alt="Dashboard illustration with sample data" loading="lazy"></div><div class="st"><span class="pill">matched</span></div></article><div class="msg note" data-for="erp"><img src="assets/registro.png" alt="" width="40" height="40"><div><div class="who">Registro<small>APP</small><time>now</time></div><p>Read-only access to the ERP. I checked. Twice.</p></div></div><article class="row" id="agents"><div class="claim"><span class="n">03</span><h2><span>Runs a team of 5 AI agents</span></h2><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13.5 9 19 21 5"/></svg></div><div class="ev"><h3>An AI agent team that builds the dashboard</h3><p>A team of 5 agents that works from a Kanban board, talks to Lorena on Slack and ships code through pull requests, only when tests pass.</p><ul><li>The coordinator (that&#x27;s me) splits requests into cards of up to 1 hour.</li><li>Review is separate from merge; related PRs merge as a group.</li><li>Scheduled jobs: morning summary, product questions, weekly security scan.</li><li>Every agent mistake becomes a written rule the whole team follows.</li></ul><img src="assets/fig/en-1.png" alt="Diagram of the AI agent team workflow" loading="lazy"><img src="assets/fig/en-2.png" alt="Sample Slack conversation with the coordinator agent" loading="lazy"></div><div class="st"><span class="pill">matched</span></div></article><div class="msg note" data-for="agents"><img src="assets/registro.png" alt="" width="40" height="40"><div><div class="who">Registro<small>APP</small><time>now</time></div><p>I&#x27;m in this one. Coordinator. No big deal.</p></div></div><article class="row" id="infra"><div class="claim"><span class="n">04</span><h2><span>Keeps it private and secure</span></h2><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13.5 9 19 21 5"/></svg></div><div class="ev"><h3>Self-hosted, nothing exposed to the internet</h3><p>The dashboard and the agents run on a private server that only the family can reach, over a private network.</p><ul><li>Docker Compose, Tailscale with HTTPS, firewall and key-only SSH.</li><li>Secure bridge to the office ERP, open only to the server&#x27;s private IP.</li><li>Read-only database user and a least-privilege GitHub token.</li><li>Snapshots, weekly backups and leak audits.</li></ul><img src="assets/fig/en-3.png" alt="Simplified architecture diagram" loading="lazy"></div><div class="st"><span class="pill">matched</span></div></article><div class="msg note" data-for="infra"><img src="assets/registro.png" alt="" width="40" height="40"><div><div class="who">Registro<small>APP</small><time>now</time></div><p>Zero open ports. I would know.</p></div></div><article class="row" id="sql"><div class="claim"><span class="n">05</span><h2><span>Makes the numbers match the business</span></h2><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13.5 9 19 21 5"/></svg></div><div class="ev"><h3>ERP data analysis in SQL</h3><p>She dug into the ERP database so every number on the dashboard matches what finance reports.</p><ul><li>Mapped Brazilian fiscal codes (CFOP) to separate real sales from other outflows.</li><li>Validated counts and totals in the database and analyzed query plans.</li><li>Handled legacy data, like zero dates, without touching the ERP.</li></ul><img src="assets/fig/en-4.png" alt="Simplified SQL example" loading="lazy"></div><div class="st"><span class="pill">matched</span></div></article><div class="msg note" data-for="sql"><img src="assets/registro.png" alt="" width="40" height="40"><div><div class="who">Registro<small>APP</small><time>now</time></div><p>CFOP codes. I dream in them now.</p></div></div><article class="row" id="radar"><div class="claim"><span class="n">06</span><h2><span>Automates the repetitive work</span></h2><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13.5 9 19 21 5"/></svg></div><div class="ev"><h3>Public tender radar</h3><p>A daily job that searches Brazil&#x27;s national procurement portal (PNCP), filters for what the company sells and posts a summary on Slack at 7 a.m.</p><ul><li>Runs every morning, no one has to remember.</li><li>Only matching tenders make it to Slack.</li></ul><img src="assets/fig/en-5.png" alt="Sample tender summary on Slack" loading="lazy"></div><div class="st"><span class="pill">matched</span></div></article><div class="msg note" data-for="radar"><img src="assets/registro.png" alt="" width="40" height="40"><div><div class="who">Registro<small>APP</small><time>now</time></div><p>7 a.m., every day. I don&#x27;t sleep anyway.</p></div></div><article class="row" id="audit"><div class="claim"><span class="n">07</span><h2><span>Cut a monthly audit task from 2 days to 20 minutes</span></h2><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13.5 9 19 21 5"/></svg></div><div class="ev"><h3>From 180 PDF pages to a dashboard in 20 minutes</h3><p>Every month, 3 PDFs of about 60 pages arrived with the data for an outsourced-services contract. Extracting it by hand took 2 days.</p><ul><li>Python script that extracts the data automatically: 2 days became 20 minutes.</li><li>Sole owner of the Power BI dashboard used in the monthly stakeholder meeting.</li><li>Coordinated SOX documentation across Latin American and US subsidiaries of a US-listed manufacturer.</li><li>Compared a payroll against the collective agreement and found overtime paid at 100% when it should be 50%. Even the finance manager thought 100% was right.</li></ul><img src="assets/fig/en-6.png" alt="Monthly audit automation flow" loading="lazy"></div><div class="st"><span class="pill">matched</span></div></article><div class="msg note" data-for="audit"><img src="assets/registro.png" alt="" width="40" height="40"><div><div class="who">Registro<small>APP</small><time>now</time></div><p>Two days to twenty minutes. I&#x27;d like that for my own reports.</p></div></div><article class="row" id="finds"><div class="claim"><span class="n">08</span><h2><span>Finds what others miss</span></h2><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13.5 9 19 21 5"/></svg></div><div class="ev"><h3>Overtime paid at 100% when the agreement said 50%</h3><p>At a construction company, Lorena compared the payroll against the collective bargaining agreement. Site crews&#x27; overtime was being paid at a 100% premium. The agreement set 50%. Even the finance manager believed 100% was right. The premium was corrected.</p><table class="var"><tr><td>Collective agreement</td><td>50%</td></tr><tr><td>Paid in payroll</td><td>100%</td></tr><tr><td>Variance</td><td>+50 p.p.</td></tr></table><span class="flag">✓ Flagged and corrected</span><p style="margin-top:10px">She also coordinated SOX documentation across the Latin American and US subsidiaries of a US-listed manufacturer, working with the external auditors.</p></div><div class="st"><span class="pill">matched</span></div></article><div class="msg note" data-for="finds"><img src="assets/registro.png" alt="" width="40" height="40"><div><div class="who">Registro<small>APP</small><time>now</time></div><p>The finance manager said 100% was right. The agreement disagreed.</p></div></div><article class="row" id="how"><div class="claim"><span class="n">09</span><h2><span>Works with a method, not just tools</span></h2><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13.5 9 19 21 5"/></svg></div><div class="ev"><h3>Four rules</h3><div class="cards"><div><h4>Rules where it must be exact</h4><p>Fixed rules for what has to be right every time. AI only where judgment helps.</p></div><div><h4>Two checks on every AI output</h4><p>First the format, then the business rules. Anything that fails goes to a person.</p></div><div><h4>The system prepares, people approve</h4><p>Automations draft, match and flag. A person decides, and the history stays recorded.</p></div><div><h4>Measure the whole job</h4><p>Start small on real cases and measure the review work left for the team, not just accuracy.</p></div></div></div><div class="st"><span class="pill">matched</span></div></article><div class="msg note" data-for="how"><img src="assets/registro.png" alt="" width="40" height="40"><div><div class="who">Registro<small>APP</small><time>now</time></div><p>The system prepares, people approve. Even me.</p></div></div><article class="row" id="stack"><div class="claim"><span class="n">10</span><h2><span>Speaks Python, SQL and finance</span></h2><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13.5 9 19 21 5"/></svg></div><div class="ev"><h3>The toolbox</h3><div class="cards"><div><h4>Development</h4><p>Python, FastAPI, TypeScript, Next.js, REST APIs, automated tests, Git and CI.</p></div><div><h4>Data</h4><p>SQL, MySQL, SQLite, ERP integration, data modeling, Power BI dashboards.</p></div><div><h4>AI</h4><p>Agent orchestration, prompt engineering, cost-aware model selection, reviewing AI-generated code.</p></div><div><h4>Infrastructure</h4><p>Docker, Linux, Tailscale, firewalls, least privilege, backups.</p></div><div><h4>Finance and audit</h4><p>Internal audit, SOX, internal controls, credit risk, accounts receivable, public procurement.</p></div><div><h4>Learning</h4><p>Agentic AI and AI Python (DeepLearning.AI). AI Builder with n8n: agents, voice agents, RAG and MCP. Forward Deployed Engineer (Udemy, in progress).</p></div></div></div><div class="st"><span class="pill">matched</span></div></article><div class="msg note" data-for="stack"><img src="assets/registro.png" alt="" width="40" height="40"><div><div class="who">Registro<small>APP</small><time>now</time></div><p>Currently learning: n8n agents. I&#x27;m watching closely.</p></div></div>
+  </main>
+  <section class="obs" aria-labelledby="obs-h">
+    <h2 id="obs-h">Off-balance-sheet items</h2><p>Not on the CV, but worth a footnote.</p>
+    <ul class="chips"><li>Swimming</li><li>Football and futevôlei</li><li>Travel</li><li>Series</li><li>How ships work</li><li>Chocolate cake with walnuts</li></ul>
+  </section>
+  <div class="msg "><img src="assets/registro.png" alt="" width="40" height="40"><div><div class="who">Registro<small>APP</small><time>now</time></div><p>Not material to the audit. Disclosed anyway, in the spirit of transparency.</p></div></div>
+  <section class="close" id="closing">
+    <h2>Closing balance: 0 open differences.</h2>
+    <p>Every claim matched. Lorena is open to Forward Deployed, Solutions and Implementation roles in AI, fintech and B2B software. Remote from Brazil, on US and European hours. Italian citizen.</p>
+    <div class="sign"><div class="line">Approver: ______________________</div>
+      <a class="cta" href="https://www.linkedin.com/in/lorenakdias/">Approve: talk to her →</a></div>
+    <div class="links"><a href="https://www.linkedin.com/in/lorenakdias/">LinkedIn</a><a href="https://github.com/lorenakdias">GitHub</a><a href="Lorena-Kapitzky-Portfolio-EN.pdf">Portfolio PDF</a></div>
+  </section>
+  <p class="note-small">All screens and messages use sample data. The real systems run on a private network.</p>
 </div>
-
+<script type="application/json" id="t">{"doc": "Reconciliation report", "subject": "Subject", "subject_v": "Lorena Kapitzky · Applied AI for business", "period": "Period", "period_v": "2020 – 2026", "prepared": "Prepared by", "prepared_v": "Registro, AI coordinator agent", "status": "Status", "running": "Reconciling…", "balanced": "Balanced", "claims": "Claims", "matched": "Matched", "open": "Open", "col_claim": "Claim (from the CV)", "col_ev": "Evidence", "col_st": "Status", "pending": "pending", "matching": "matching", "ok": "matched", "skip": "Skip to the result", "replay": "Run again", "app": "APP", "now": "now", "hello": "Starting the reconciliation. I took every claim from Lorena's CV and I'm matching each one against real evidence. Scroll down and watch.", "done_title": "Closing balance: 0 open differences.", "done_body": "Every claim matched. Lorena is open to Forward Deployed, Solutions and Implementation roles in AI, fintech and B2B software. Remote from Brazil, on US and European hours. Italian citizen.", "approver": "Approver", "approve_cta": "Approve: talk to her", "sample": "All screens and messages use sample data. The real systems run on a private network.", "lang_label": "Language"}</script>
+<script>
+(function(){
+var rows=[].slice.call(document.querySelectorAll('.row')), notes={}, total=rows.length;
+document.querySelectorAll('.msg.note').forEach(function(m){notes[m.dataset.for]=m;});
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var done=0, cursor=0, target=-1, busy=false;
+var elM=document.getElementById('n-matched'), elO=document.getElementById('n-open'), boxO=document.getElementById('box-open'),
+    bar=document.getElementById('bar'), st=document.getElementById('status'), T=JSON.parse(document.getElementById('t').textContent);
+function paint(){
+  elM.textContent=done; elO.textContent=total-done; boxO.classList.toggle('zero',done===total);
+  bar.style.width=(done/total*100)+'%';
+  if(done===total){ st.className='state done'; st.textContent='✓ '+T.balanced; } else { st.className='state run'; st.textContent=T.running; }
+}
+function setPill(r,txt){ r.querySelector('.pill').textContent=txt; }
+function reset(){
+  rows.forEach(function(r){ r.classList.remove('matched','matching'); r.classList.add('pending'); setPill(r,T.pending); var n=notes[r.id]; if(n) n.classList.add('hide'); });
+  done=0; cursor=0; target=-1; paint();
+}
+function sleep(ms){ return new Promise(function(r){ setTimeout(r,reduce?0:ms); }); }
+async function matchOne(r,fast){
+  r.classList.remove('pending'); r.classList.add('matching'); setPill(r,T.matching);
+  await sleep(fast?120:650);
+  r.classList.remove('matching'); r.classList.add('matched'); setPill(r,T.ok);
+  var n=notes[r.id]; if(n) n.classList.remove('hide');
+  done++; paint();
+}
+async function pump(){
+  if(busy) return; busy=true;
+  while(cursor<=target && cursor<total){ var fast=cursor<target; await matchOne(rows[cursor],fast); cursor++; await sleep(fast?60:250); }
+  busy=false;
+}
+document.documentElement.classList.add('anim');
+reset();
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(en){ if(en.isIntersecting){ var i=rows.indexOf(en.target); if(i>target){ target=i; pump(); } } });
+},{threshold:0.35});
+rows.forEach(function(r){ io.observe(r); });
+document.getElementById('skip').addEventListener('click',function(){ target=total-1; pump(); document.getElementById('closing').scrollIntoView({behavior:reduce?'auto':'smooth'}); });
+document.getElementById('replay').addEventListener('click',function(){ reset(); window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); });
+})();
+</script>
 </body>
 </html>
